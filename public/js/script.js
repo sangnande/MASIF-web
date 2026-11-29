@@ -1,44 +1,4 @@
-/* ==========================================================
-   DATA PUBLIK: isi dari API/backend saat integrasi.
-   Hanya data yang ditujukan untuk publik (PUB-10).
-   Kosong = tampilan "konten belum tersedia" (tanpa error).
-========================================================== */
-const DEMO = "(contoh)"; // hapus saat data asli dari backend sudah dipakai
-const DATA = {
-  struktur: [
-    { nama: "Nama Ketua " + DEMO, jabatan: "Ketua Umum", divisi: "Inti" },
-    { nama: "Nama Wakil " + DEMO, jabatan: "Wakil Ketua", divisi: "Inti" },
-    { nama: "Nama Sekretaris " + DEMO, jabatan: "Sekretaris", divisi: "Sekretariat" },
-    { nama: "Nama Bendahara " + DEMO, jabatan: "Bendahara", divisi: "Keuangan" },
-    { nama: "Nama Kadiv " + DEMO, jabatan: "Kepala Divisi", divisi: "Pengembangan Diri" },
-    { nama: "Nama Kadiv " + DEMO, jabatan: "Kepala Divisi", divisi: "Humas & Media" }
-  ],
-  proker: [
-    { nama: "Program Kerja 1 " + DEMO, tanggal: "Januari 2026", divisi: "Pengembangan Diri", deskripsi: "Deskripsi singkat kegiatan yang sudah terlaksana.", status: "Terlaksana", publik: true },
-    { nama: "Program Kerja 2 " + DEMO, tanggal: "Maret 2026", divisi: "Humas & Media", deskripsi: "Deskripsi singkat kegiatan yang sudah terlaksana.", status: "Terlaksana", publik: true },
-    { nama: "Program Kerja 3 " + DEMO, tanggal: "Mei 2026", divisi: "Inti", deskripsi: "Deskripsi singkat kegiatan yang sudah terlaksana.", status: "Terlaksana", publik: true }
-  ],
-  berita: [
-    { judul: "Judul Berita 1 " + DEMO, tanggal: "10 Nov 2026", ringkasan: "Ringkasan berita singkat tampil di sini.", isi: ["Paragraf isi berita lengkap " + DEMO + ".", "Paragraf lanjutan berita."] },
-    { judul: "Judul Berita 2 " + DEMO, tanggal: "02 Nov 2026", ringkasan: "Ringkasan berita singkat tampil di sini.", isi: ["Paragraf isi berita lengkap " + DEMO + ".", "Paragraf lanjutan berita."] },
-    { judul: "Judul Berita 3 " + DEMO, tanggal: "25 Okt 2026", ringkasan: "Ringkasan berita singkat tampil di sini.", isi: ["Paragraf isi berita lengkap " + DEMO + ".", "Paragraf lanjutan berita."] }
-  ],
-  galeri: [
-    { judul: "Dokumentasi Kegiatan 1 " + DEMO, tanggal: "Mar 2026" },
-    { judul: "Dokumentasi Kegiatan 2 " + DEMO, tanggal: "Mei 2026" },
-    { judul: "Dokumentasi Kegiatan 3 " + DEMO, tanggal: "Agu 2026" }
-  ],
-  prestasi: [
-    { judul: "Prestasi 1 " + DEMO, tahun: "2026", keterangan: "Keterangan singkat prestasi." },
-    { judul: "Prestasi 2 " + DEMO, tahun: "2026", keterangan: "Keterangan singkat prestasi." }
-  ],
-  rekrutmen: {
-    dibuka: false, periodeBerikutnya: "Akan diumumkan " + DEMO, // link: "https://..." jika pendaftaran lewat tautan eksternal
-    persyaratan: ["Mahasiswa aktif Sistem Informasi " + DEMO, "Persyaratan lain " + DEMO],
-    jadwal: ["Pendaftaran: tanggal " + DEMO, "Seleksi: tanggal " + DEMO],
-    tataCara: ["Isi formulir pendaftaran " + DEMO, "Ikuti tahapan seleksi " + DEMO]
-  }
-};
+const DATA = window.MASIF_DATA;
 
 /* Pengganti replaceChildren (tidak ada di Edge/Chrome lama) */
 function setChildren(parent, node) {
