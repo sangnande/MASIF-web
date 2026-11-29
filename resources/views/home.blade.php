@@ -6,12 +6,12 @@
     <meta name="description" content="Website resmi HMPS MASIF, Himpunan Mahasiswa Program Studi Sistem Informasi Universitas PGRI Madiun.">
     <meta name="theme-color" content="#0b1530">
     <title>HMPS MASIF | UNIPMA</title>
-    <link rel="icon" href="assets/logo-masif.png">
+    <link rel="icon" href="{{ asset('assets/logo-masif.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
 <a href="#main" class="skip-link">Lewati ke konten utama</a>
@@ -19,7 +19,7 @@
 <header id="header">
     <nav class="navbar" aria-label="Navigasi utama">
         <a href="#beranda" class="logo">
-            <img src="assets/logo-masif.png" alt="" class="logo-image">
+            <img src="{{ asset('assets/logo-masif.png') }}" alt="" class="logo-image">
             <span class="logo-text"><strong>MASIF</strong><small>HMPS Sistem Informasi</small></span>
         </a>
 
@@ -41,8 +41,6 @@
 </header>
 
 <main id="main">
-
-<!-- BERANDA -->
 <section class="hero" id="beranda">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-inner">
@@ -72,12 +70,12 @@
             <div class="orbit orbit-one"></div>
             <div class="orbit orbit-two"></div>
             <div class="hero-card">
-                <img src="assets/logo-masif.png" alt="Logo HMPS MASIF" class="hero-logo-main">
+                <img src="{{ asset('assets/logo-masif.png') }}" alt="Logo HMPS MASIF" class="hero-logo-main">
                 <h2>INFORMATION<br>SYSTEM</h2>
                 <p>Connect • Create • Innovate</p>
                 <div class="hero-divider"></div>
                 <div class="hero-uni">
-                    <img src="assets/logo-unipma.png" alt="Logo Universitas PGRI Madiun">
+                    <img src="{{ asset('assets/logo-unipma.png') }}" alt="Logo Universitas PGRI Madiun">
                     <span>UNIVERSITAS PGRI MADIUN</span>
                 </div>
             </div>
@@ -88,7 +86,6 @@
     <a href="#profil" class="scroll-hint" aria-label="Gulir ke bawah"><i class="fas fa-chevron-down"></i></a>
 </section>
 
-<!-- PROFIL -->
 <section class="section" id="profil">
     <div class="section-heading reveal">
         <span class="section-tag">TENTANG KAMI</span>
@@ -97,7 +94,7 @@
     </div>
 
     <div class="profile-card reveal">
-        <div class="profile-logo"><img src="assets/logo-masif.png" alt="Logo HMPS MASIF"></div>
+        <div class="profile-logo"><img src="{{ asset('assets/logo-masif.png') }}" alt="Logo HMPS MASIF"></div>
         <div class="profile-text">
             <h3>Himpunan Mahasiswa Sistem Informasi</h3>
             <p>HMPS MASIF merupakan organisasi mahasiswa Program Studi Sistem Informasi Universitas PGRI Madiun yang menjadi wadah pengembangan potensi, kreativitas, komunikasi, serta kolaborasi mahasiswa.</p>
@@ -112,7 +109,6 @@
     </ul>
 </section>
 
-<!-- ORGANISASI -->
 <section class="section alt" id="struktur">
     <div class="section-heading reveal">
         <span class="section-tag">KEPENGURUSAN</span>
@@ -122,7 +118,6 @@
     <div class="content-slot" id="strukturList" data-empty-icon="fa-sitemap" data-empty-title="Struktur Kepengurusan" data-empty-text="Informasi struktur organisasi belum tersedia."></div>
 </section>
 
-<!-- PROGRAM KERJA -->
 <section class="section" id="proker">
     <div class="section-heading reveal">
         <span class="section-tag">KEGIATAN KAMI</span>
@@ -132,7 +127,6 @@
     <div class="content-slot" id="prokerList" data-empty-icon="fa-calendar-check" data-empty-title="Belum Ada Program Kerja" data-empty-text="Belum ada program kerja yang dapat ditampilkan."></div>
 </section>
 
-<!-- PUBLIKASI -->
 <section class="section alt" id="publikasi">
     <div class="section-heading reveal">
         <span class="section-tag">INFORMASI TERBARU</span>
@@ -151,7 +145,6 @@
     <div role="tabpanel" id="panel-prestasi" aria-labelledby="tab-prestasi" class="content-slot" hidden data-empty-icon="fa-trophy" data-empty-title="Belum Ada Prestasi" data-empty-text="Informasi prestasi belum tersedia."></div>
 </section>
 
-<!-- REKRUTMEN -->
 <section class="section" id="rekrutmen">
     <div class="section-heading reveal">
         <span class="section-tag">BERGABUNG</span>
@@ -161,23 +154,20 @@
     <div class="content-slot" id="rekrutmenInfo" data-empty-icon="fa-user-plus" data-empty-title="Rekrutmen Belum Dibuka" data-empty-text="Informasi persyaratan, jadwal, dan tata cara akan diumumkan di sini."></div>
 </section>
 
-<!-- PORTAL -->
 <section class="portal" id="portal">
     <div class="portal-text">
         <span class="portal-tag">PORTAL INTERNAL</span>
         <h2>Khusus Pengurus,<br>Anggota & Pembina.</h2>
         <p>Portal internal memerlukan login dan menampilkan menu sesuai peran serta hak akses.</p>
     </div>
-    <!-- Ganti href dengan alamat halaman login dari Kelompok 2 -->
-    <a href="/login" class="btn btn-white">Masuk Portal <i class="fas fa-arrow-right"></i></a>
+    <a href="{{ url('/admin/login') }}" class="btn btn-white">Masuk Portal <i class="fas fa-arrow-right"></i></a>
 </section>
-
 </main>
 
 <footer id="kontak">
     <div class="footer-content">
         <div>
-            <div class="footer-brand"><img src="assets/logo-masif.png" alt=""><h2>MASIF<span>.</span></h2></div>
+            <div class="footer-brand"><img src="{{ asset('assets/logo-masif.png') }}" alt=""><h2>MASIF<span>.</span></h2></div>
             <p>Himpunan Mahasiswa Program Studi Sistem Informasi</p>
             <p>Universitas PGRI Madiun</p>
         </div>
@@ -191,11 +181,10 @@
         </nav>
         <div>
             <h3>Media Sosial</h3>
-            <!-- Isi href dengan akun Instagram resmi MASIF -->
             <a href="#" aria-label="Instagram MASIF"><i class="fab fa-instagram"></i> Instagram MASIF</a>
         </div>
     </div>
-    <div class="copyright">&copy; <span id="year">2026</span> HMPS MASIF UNIPMA. All Rights Reserved.</div>
+    <div class="copyright">&copy; <span id="year">{{ now()->year }}</span> HMPS MASIF UNIPMA. All Rights Reserved.</div>
 </footer>
 
 <dialog id="detailDialog" class="detail-dialog" aria-label="Detail konten">
@@ -203,6 +192,7 @@
     <div id="detailBody"></div>
 </dialog>
 
-<script src="script.js"></script>
+<script>window.MASIF_DATA = @json($data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);</script>
+<script src="{{ asset('js/script.js') }}"></script>
 </body>
 </html>
