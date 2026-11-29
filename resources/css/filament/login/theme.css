@@ -1,0 +1,109 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+.fi-simple-layout {
+    --primary-50: #eef2ff;
+    --primary-100: #e0e7ff;
+    --primary-200: #c7d2fe;
+    --primary-300: #a5b4fc;
+    --primary-400: #818cf8;
+    --primary-500: #6366f1;
+    --primary-600: #172554;
+    --primary-700: #14204a;
+    --primary-800: #111c40;
+    --primary-900: #0e1736;
+    --primary-950: #0a1028;
+    min-height: 100vh;
+    background: #172554;
+}
+
+.fi-simple-main-ctn {
+    padding: 32px 16px;
+}
+
+.fi-simple-main {
+    max-width: 680px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.fi-simple-page-content {
+    padding: 40px;
+    border-radius: 18px;
+    background: #fff;
+    color: #111827;
+    box-shadow: 0 20px 50px rgb(3 10 34 / 18%);
+}
+
+.fi-simple-header {
+    align-items: flex-start;
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+.fi-simple-header-heading {
+    color: #111827;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.fi-simple-header-subheading {
+    color: #475569;
+    font-size: 16px;
+}
+
+.fi-simple-page-content .fi-fo-field-label {
+    color: #111827 !important;
+}
+
+.fi-simple-page-content .fi-input {
+    color: #111827 !important;
+}
+
+.fi-simple-page-content .fi-input::placeholder {
+    color: #64748b !important;
+    opacity: 1;
+}
+
+.fi-simple-page-content .fi-input-wrp {
+    background: #fff !important;
+    box-shadow: 0 0 0 1px #cbd5e1 !important;
+}
+
+.fi-simple-page-content .fi-btn.fi-color-primary {
+    --bg: #172554;
+    --dark-bg: #172554;
+    --text: #fff;
+    --dark-text: #fff;
+    --hover-bg: #14204a;
+    --dark-hover-bg: #14204a;
+}
+
+.masif-registration-notice {
+    border-radius: 10px;
+    background: #eef2ff;
+    padding: 12px 16px;
+    color: #1e3a8a;
+}
+
+.masif-register-footer {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 20px;
+    color: #172554;
+}
+
+.masif-register-footer a {
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .fi-simple-page-content {
+        padding: 24px 20px;
+    }
+}

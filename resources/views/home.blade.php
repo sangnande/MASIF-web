@@ -160,7 +160,7 @@
         <h2>Khusus Pengurus,<br>Anggota & Pembina.</h2>
         <p>Portal internal memerlukan login dan menampilkan menu sesuai peran serta hak akses.</p>
     </div>
-    <a href="{{ url('/login') }}" class="btn btn-white">Masuk Portal <i class="fas fa-arrow-right"></i></a>
+    <a href="{{ url('/admin/login') }}" class="btn btn-white">Masuk Portal <i class="fas fa-arrow-right"></i></a>
 </section>
 </main>
 
