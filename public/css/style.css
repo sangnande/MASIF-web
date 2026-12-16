@@ -219,3 +219,485 @@ footer{background:#070e22;color:#fff;padding:64px 8% 22px;padding:64px max(24px,
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ===== PROFIL MASIF: SEJARAH, JARGON 3P, DSS ===== */
+
+.history-block {
+    margin-top: 76px;
+}
+
+.history-heading,
+.jargon-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 34px;
+}
+
+.history-heading h3,
+.jargon-heading h3 {
+    color: var(--navy);
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    margin: 14px 0 8px;
+}
+
+.history-heading h3 span,
+.jargon-heading h3 span {
+    color: var(--blue);
+}
+
+.history-heading p,
+.jargon-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.history-timeline {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    gap: 16px;
+}
+
+.history-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: .3s;
+}
+
+.history-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: #bfe0f8;
+}
+
+.history-number {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #e4f2fd;
+    color: var(--blue-d);
+    font-weight: 800;
+}
+
+.history-item h4 {
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.history-item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.jargon-section {
+    margin-top: 82px;
+    padding: 48px 36px;
+    background: var(--soft);
+    border-radius: 28px;
+}
+
+.jargon-heading {
+    margin-bottom: 30px;
+}
+
+.jargon-title {
+    margin-top: 20px;
+    color: var(--navy);
+    font-size: clamp(17px, 2.5vw, 25px);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.jargon-title span {
+    color: var(--blue);
+    padding: 0 5px;
+}
+
+.jargon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.jargon-card {
+    position: relative;
+    padding: 28px 24px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.jargon-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+    border-color: #bfe0f8;
+}
+
+.jargon-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: #e4f2fd;
+    color: var(--blue-d);
+    font-size: 21px;
+}
+
+.jargon-index {
+    position: absolute;
+    top: 25px;
+    right: 24px;
+    color: #b9d9ed;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.jargon-card h4 {
+    color: var(--navy);
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.jargon-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.dss-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 22px;
+    padding: 24px 28px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 18px;
+}
+
+.dss-card > div:first-child span {
+    color: #a9c6e5;
+    font-size: 12px;
+}
+
+.dss-card h4 {
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.dss-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dss-values span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.dss-values i {
+    color: var(--sky);
+    margin-right: 5px;
+}
+
+@media (max-width: 700px) {
+    .jargon-section {
+        padding: 36px 20px;
+    }
+
+    .jargon-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .history-item {
+        gap: 14px;
+        padding: 18px;
+    }
+
+    .dss-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dss-values {
+        gap: 12px 18px;
+    }
+}
+
+
+
+/* ==============================
+   STRUKTUR ORGANISASI
+============================== */
+
+/* Desktop: 5 kartu ke samping */
+#strukturList .card-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 20px;
+}
+
+/* Kartu pengurus */
+#strukturList .card.person {
+    width: 100%;
+    min-width: 0;
+    padding: 22px 12px;
+    text-align: center;
+}
+
+/* Tablet: 3 kartu */
+@media (max-width: 900px) {
+    #strukturList .card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+/* HP: 2 kartu */
+@media (max-width: 600px) {
+    #strukturList .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px;
+    }
+}
+/* ==============================
+   PROGRAM KERJA
+============================== */
+
+/* Tampilan kartu program kerja */
+#prokerList .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+#prokerList .card {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#prokerList .card:hover {
+    transform: translateY(-5px);
+}
+
+/* Judul program kerja */
+#prokerList .card h3 {
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+/* Deskripsi program kerja */
+#prokerList .card p {
+    line-height: 1.7;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    #prokerList .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    #prokerList .card-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+/* ==============================
+   PUBLIKASI: BERITA, GALERI, PRESTASI
+============================== */
+
+/* Tombol tab publikasi */
+#publikasi .tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+#publikasi .tab {
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#publikasi .tab i {
+    margin-right: 7px;
+}
+
+/* Efek hover */
+#publikasi .tab:hover {
+    transform: translateY(-2px);
+}
+
+/* Susunan kartu publikasi */
+#publikasi .content-slot .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Ukuran kartu */
+#publikasi .content-slot .card {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#publikasi .content-slot .card:hover {
+    transform: translateY(-5px);
+}
+
+/* Judul dan deskripsi */
+#publikasi .content-slot .card h3 {
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+#publikasi .content-slot .card p {
+    line-height: 1.7;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    #publikasi .content-slot .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    #publikasi .tabs {
+        gap: 8px;
+    }
+
+    #publikasi .tab {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    #publikasi .content-slot .card-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+/* ==============================
+   INFORMASI REKRUTMEN
+============================== */
+
+#rekrutmen .content-slot {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+#rekrutmen .content-slot .card {
+    width: 100%;
+    padding: 30px;
+    border-radius: 18px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#rekrutmen .content-slot .card:hover {
+    transform: translateY(-4px);
+}
+
+#rekrutmen .content-slot .card h3 {
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+#rekrutmen .content-slot .card p {
+    line-height: 1.8;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    #rekrutmen .content-slot .card {
+        padding: 20px;
+    }
+}
+
+.prestasi-detail {
+  margin-top: 24px;
+  padding: 22px;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.prestasi-detail-heading {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.prestasi-total {
+  margin-bottom: 18px;
+  color: #475569;
+}
+
+.prestasi-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.prestasi-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.prestasi-number {
+  font-weight: 700;
+}
+
+.prestasi-count {
+  color: #475569;
+  white-space: nowrap;
+}
+
+.prestasi-chart-source {
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .prestasi-list {
+    grid-template-columns: 1fr;
+  }
+}

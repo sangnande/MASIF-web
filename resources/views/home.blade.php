@@ -80,42 +80,176 @@
                 </div>
             </div>
             <div class="chip chip-one"><i class="fas fa-users"></i> One Family, One Vision</div>
-            <div class="chip chip-two"><i class="fas fa-code"></i> Create</div>
         </div>
     </div>
     <a href="#profil" class="scroll-hint" aria-label="Gulir ke bawah"><i class="fas fa-chevron-down"></i></a>
 </section>
 
+
 <section class="section" id="profil">
     <div class="section-heading reveal">
         <span class="section-tag">TENTANG KAMI</span>
         <h2>Mengenal <span>MASIF</span></h2>
-        <p>Kenali lebih dekat organisasi mahasiswa Sistem Informasi UNIPMA.</p>
+        <p>Kenali identitas, perjalanan, dan semangat organisasi mahasiswa Sistem Informasi UNIPMA.</p>
     </div>
 
+    <!-- Pengenalan MASIF -->
     <div class="profile-card reveal">
-        <div class="profile-logo"><img src="{{ asset('assets/logo-masif.png') }}" alt="Logo HMPS MASIF"></div>
+        <div class="profile-logo">
+            <img src="{{ asset('assets/logo-masif.png') }}" alt="Logo HMPS MASIF">
+        </div>
+
         <div class="profile-text">
             <h3>Himpunan Mahasiswa Sistem Informasi</h3>
-            <p>HMPS MASIF merupakan organisasi mahasiswa Program Studi Sistem Informasi Universitas PGRI Madiun yang menjadi wadah pengembangan potensi, kreativitas, komunikasi, serta kolaborasi mahasiswa.</p>
-            <a href="#kontak" class="text-link">Hubungi Kami <i class="fas fa-arrow-right"></i></a>
+            <p>
+                HMPS MASIF (Mahasiswa Sistem Informasi) merupakan organisasi
+                mahasiswa Program Studi Sistem Informasi Universitas PGRI Madiun.
+                MASIF menjadi wadah bagi mahasiswa untuk mengembangkan potensi,
+                kreativitas, komunikasi, dan kolaborasi.
+            </p>
+            <a href="#kontak" class="text-link">
+                Hubungi Kami <i class="fas fa-arrow-right"></i>
+            </a>
         </div>
     </div>
 
-    <ul class="pillars">
-        <li class="reveal"><i class="fas fa-face-smile"></i><strong>Positif</strong><span>Bersikap dan berpikir positif dalam setiap langkah.</span></li>
-        <li class="reveal"><i class="fas fa-gears"></i><strong>Produktif</strong><span>Terus berkarya dan menghasilkan hal bermanfaat.</span></li>
-        <li class="reveal"><i class="fas fa-trophy"></i><strong>Prestasi</strong><span>Mengukir capaian untuk diri dan organisasi.</span></li>
-    </ul>
+    <!-- Sejarah MASIF -->
+    <div class="history-block reveal">
+        <div class="history-heading">
+            <span class="section-tag">PERJALANAN ORGANISASI</span>
+            <h3>Sejarah <span>MASIF</span></h3>
+            <p>
+                Mengenal latar belakang perkembangan Program Studi Sistem Informasi
+                dan terbentuknya wadah kemahasiswaan MASIF.
+            </p>
+        </div>
+
+        <div class="history-timeline">
+            <article class="history-item">
+                <span class="history-number">01</span>
+                <div>
+                    <h4>Awal Berdirinya Program Studi</h4>
+                    <p>
+                        Program Studi Sistem Informasi Universitas PGRI Madiun
+                        berdiri pada 3 Januari 2017 berdasarkan SK Menristekdikti
+                        No. 1/KPT/I/2017.
+                    </p>
+                </div>
+            </article>
+
+            <article class="history-item">
+                <span class="history-number">02</span>
+                <div>
+                    <h4>Perkembangan Lingkungan Akademik</h4>
+                    <p>
+                        Program Studi Sistem Informasi menjadi bagian dari
+                        Fakultas Teknik UNIPMA setelah penggabungan institusi
+                        pendidikan yang membentuk Universitas PGRI Madiun.
+                    </p>
+                </div>
+            </article>
+
+            <article class="history-item">
+                <span class="history-number">03</span>
+                <div>
+                    <h4>Terbentuknya MASIF</h4>
+                    <p>
+                        MASIF hadir sebagai wadah kemahasiswaan tingkat program
+                        studi untuk menampung aspirasi, kreativitas, serta
+                        pengembangan diri mahasiswa Sistem Informasi.
+                    </p>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Jargon utama 3P -->
+    <div class="jargon-section reveal">
+        <div class="jargon-heading">
+            <span class="section-tag">IDENTITAS DAN SEMANGAT KAMI</span>
+            <h3>Jargon Utama <span>MASIF</span></h3>
+            <p>
+                Tiga semangat yang menjadi landasan mahasiswa MASIF
+                dalam berorganisasi, berkarya, dan meraih pencapaian.
+            </p>
+        </div>
+
+        <div class="jargon-grid">
+            <article class="jargon-card">
+                <div class="jargon-icon">
+                    <i class="fas fa-face-smile"></i>
+                </div>
+                <span class="jargon-index">01</span>
+                <h4>Positif</h4>
+                <p>
+                    Membentuk pola pikir dan sikap positif dalam
+                    menghadapi tantangan serta menjalankan organisasi.
+                </p>
+            </article>
+
+            <article class="jargon-card">
+                <div class="jargon-icon">
+                    <i class="fas fa-gears"></i>
+                </div>
+                <span class="jargon-index">02</span>
+                <h4>Produktif</h4>
+                <p>
+                    Terus berkarya, berinovasi, dan menghasilkan
+                    kegiatan yang bermanfaat.
+                </p>
+            </article>
+
+            <article class="jargon-card">
+                <div class="jargon-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <span class="jargon-index">03</span>
+                <h4>Prestasi</h4>
+                <p>
+                    Mengembangkan potensi dan mengukir pencapaian
+                    bagi diri sendiri maupun organisasi.
+                </p>
+            </article>
+        </div>
+
+        <!-- Nilai pendukung DSS -->
+        <div class="dss-card">
+            <div>
+                <span>Nilai Pendukung Organisasi</span>
+                <h4>DSS</h4>
+            </div>
+            <div class="dss-values">
+                <span><i class="fas fa-check-circle"></i> Disiplin</span>
+                <span><i class="fas fa-check-circle"></i> Santun</span>
+                <span><i class="fas fa-check-circle"></i> Suportif</span>
+            </div>
+        </div>
+    </div>
 </section>
 
-<section class="section alt" id="struktur">
-    <div class="section-heading reveal">
-        <span class="section-tag">KEPENGURUSAN</span>
-        <h2>Struktur <span>Organisasi</span></h2>
-        <p>Kenali jajaran kepengurusan HMPS MASIF.</p>
+
+<section class="section alt struktur-section" id="struktur">
+    <div class="struktur-container">
+
+        <div class="section-heading reveal">
+            <span class="section-tag">KEPENGURUSAN</span>
+            <h2>Struktur <span>Organisasi</span></h2>
+            <p>
+                Kenali jajaran kepengurusan HMPS MASIF yang berperan
+                dalam menjalankan organisasi dan mengembangkan
+                potensi mahasiswa Sistem Informasi.
+            </p>
+        </div>
+
+        <div
+            class="content-slot struktur-list"
+            id="strukturList"
+            data-empty-icon="fa-sitemap"
+            data-empty-title="Struktur Kepengurusan"
+            data-empty-text="Informasi struktur organisasi belum tersedia."
+        ></div>
+
     </div>
-    <div class="content-slot" id="strukturList" data-empty-icon="fa-sitemap" data-empty-title="Struktur Kepengurusan" data-empty-text="Informasi struktur organisasi belum tersedia."></div>
 </section>
 
 <section class="section" id="proker">
@@ -193,6 +327,8 @@
 </dialog>
 
 <script>window.MASIF_DATA = @json($data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script src="{{ asset('js/script.js') }}"></script>
 </body>
 </html>
