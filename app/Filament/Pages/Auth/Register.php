@@ -3,6 +3,9 @@
 namespace App\Filament\Pages\Auth;
 
 use App\Filament\Auth\Responses\PendingRegistrationResponse;
+use App\Models\Role;
+use App\Models\User;
+use App\Services\RoleAssignmentService;
 use DanHarrin\LivewireRateLimiting\Exceptions\TooManyRequestsException;
 use Filament\Actions\Action;
 use Filament\Auth\Events\Registered;
@@ -16,6 +19,7 @@ use Filament\Schemas\Schema;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use SensitiveParameter;
 
 class Register extends BaseRegister
@@ -34,6 +38,11 @@ class Register extends BaseRegister
                         ->required()
                         ->maxLength(255)
                         ->autofocus(),
+                    TextInput::make('username')
+                        ->label('Username')
+                        ->placeholder('username')
+                        ->maxLength(255)
+                        ->unique($this->getUserModel()),
                     TextInput::make('nim')
                         ->label('NIM')
                         ->placeholder('NIM')
@@ -122,6 +131,11 @@ class Register extends BaseRegister
 
             $user = $this->handleRegistration($data);
 
+            app(RoleAssignmentService::class)->assign(
+                $user,
+                Role::query()->where('nama_role', 'Anggota')->firstOrFail(),
+            );
+
             $this->form->model($user)->saveRelationships();
 
             $this->callHook('afterRegister');
@@ -145,6 +159,12 @@ class Register extends BaseRegister
     protected function mutateFormDataBeforeRegister(#[SensitiveParameter] array $data): array
     {
         $data['status'] = 'pending';
+        $data['status_akun'] = 'pending';
+        $username = $data['username'] ?: str((string) $data['email'])->before('@')->toString();
+        if (User::query()->where('username', $username)->exists()) {
+            $username .= '-'.Str::lower(Str::random(6));
+        }
+        $data['username'] = $username;
 
         return $data;
     }
