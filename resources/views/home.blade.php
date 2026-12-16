@@ -181,8 +181,13 @@
         </nav>
         <div>
             <h3>Media Sosial</h3>
-            <a href="#" aria-label="Instagram MASIF"><i class="fab fa-instagram"></i> Instagram MASIF</a>
-        </div>
+            <a href="https://www.instagram.com/masifunipma/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram MASIF">
+            <i class="fab fa-instagram"></i> Instagram MASIF
+    </a>
+</div>
     </div>
     <div class="copyright">&copy; <span id="year">{{ now()->year }}</span> HMPS MASIF UNIPMA. All Rights Reserved.</div>
 </footer>
