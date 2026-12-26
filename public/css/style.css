@@ -20,7 +20,12 @@ header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.86);backd
 header.scrolled{border-color:var(--line);box-shadow:0 6px 26px rgba(11,21,48,.07)}
 .navbar{max-width:1240px;margin:auto;height:76px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:flex;align-items:center;color:var(--navy)}
-.logo-image{margin-right:12px;width:46px;height:46px;object-fit:contain}
+.logo-image{
+    margin-right: 12px;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
 .logo-text strong{display:block;font-size:19px;font-weight:800;line-height:1.1;letter-spacing:.5px}
 .logo-text small{font-size:10px;color:var(--muted)}
 .nav-links{display:flex;align-items:center;gap:6px}
@@ -71,7 +76,13 @@ header.scrolled{border-color:var(--line);box-shadow:0 6px 26px rgba(11,21,48,.07
 .hero-card{position:relative;z-index:2;width:310px;padding:34px 24px 26px;border-radius:28px;text-align:center;color:var(--navy);
   background:linear-gradient(160deg,#fff,#e6f3fe);box-shadow:0 30px 80px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-12px)}}
-.hero-logo-main{width:150px;height:150px;margin:0 auto 16px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(3,145,221,.35))}
+.hero-logo-main{
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 16px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 18px rgba(3,145,221,.35));
+}
 .hero-card h2{font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-.5px}
 .hero-card p{font-size:12px;color:var(--muted);margin-top:8px}
 .hero-divider{width:60px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--sky));margin:16px auto}
@@ -97,8 +108,25 @@ header.scrolled{border-color:var(--line);box-shadow:0 6px 26px rgba(11,21,48,.07
 /* ===== 5. PROFIL ===== */
 .profile-card{display:flex;align-items:center;background:var(--navy);color:#fff;padding:48px;border-radius:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .profile-card::before{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(3,145,221,.45),transparent 70%)}
-.profile-logo{margin-right:48px;position:relative;flex-shrink:0;width:190px;height:190px;border-radius:50%;background:#fff;padding:14px;display:flex;align-items:center;justify-content:center}
-.profile-logo img{width:100%;height:100%;object-fit:contain}
+.profile-logo {
+    margin-right: 48px;
+    position: relative;
+    flex-shrink: 0;
+    width: 190px;
+    height: 190px;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.25);
+}
 .profile-text{position:relative}
 .profile-text h3{font-size:26px;font-weight:700;margin-bottom:12px}
 .profile-text p{color:#c6d4ea;font-size:14px;line-height:2}
@@ -701,3 +729,584 @@ footer{background:#070e22;color:#fff;padding:64px 8% 22px;padding:64px max(24px,
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==============================
+   KONTAK MASIF
+============================== */
+
+.contact-section {
+    padding: 90px 24px;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(3,145,221,.12), transparent 30%),
+        linear-gradient(135deg, #08112a, #10285a 65%, #0b4a8c);
+    color: #fff;
+    overflow: hidden;
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 28px;
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 25px 70px rgba(0,0,0,.25);
+}
+
+.contact-tag {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 30px;
+    background: rgba(124,200,255,.15);
+    color: var(--sky);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.contact-content h2 {
+    margin: 22px 0 16px;
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.contact-content h2 span {
+    color: var(--sky);
+}
+
+.contact-content > p {
+    max-width: 420px;
+    color: #c6d4ea;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.contact-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--blue);
+    font-size: 20px;
+}
+
+.contact-info strong,
+.contact-info span {
+    display: block;
+}
+
+.contact-info strong {
+    font-size: 14px;
+}
+
+.contact-info span {
+    color: #c6d4ea;
+    font-size: 12px;
+}
+
+.contact-form {
+    padding: 30px;
+    border-radius: 22px;
+    background: #fff;
+    color: var(--navy);
+    box-shadow: 0 20px 45px rgba(0,0,0,.18);
+}
+
+.envelope-illustration {
+    position: relative;
+    width: 100px;
+    height: 85px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #0391dd, #7cc8ff);
+    color: #fff;
+    font-size: 48px;
+}
+
+.envelope-illustration span {
+    position: absolute;
+    right: -12px;
+    top: -10px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-size: 14px;
+}
+
+.contact-form h3 {
+    text-align: center;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.form-description {
+    margin: 5px 0 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    margin-bottom: 13px;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #f7faff;
+    color: var(--text);
+    font: 13px 'Poppins', sans-serif;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid var(--blue);
+    border-color: var(--blue);
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(90deg, var(--blue), var(--blue-d));
+    color: #fff;
+    font: 600 14px 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.contact-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(3,145,221,.25);
+}
+
+.contact-form button i {
+    margin-left: 8px;
+}
+
+@media (max-width: 750px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        padding: 30px 22px;
+        gap: 35px;
+    }
+
+    .contact-content {
+        text-align: center;
+    }
+
+    .contact-content > p {
+        margin: auto;
+    }
+
+    .contact-info {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-section {
+        padding: 65px 16px;
+    }
+
+    .contact-form {
+        padding: 24px 18px;
+    }
+}
+
+
+/* =========================================
+   PERBAIKAN FORMULIR KONTAK MASIF
+========================================= */
+
+#contactForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 100%;
+}
+
+#contactForm input,
+#contactForm textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 15px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+#contactForm input {
+    height: 52px;
+}
+
+#contactForm textarea {
+    grid-column: 1 / -1;
+    min-height: 145px;
+    resize: vertical;
+}
+
+#contactForm input::placeholder,
+#contactForm textarea::placeholder {
+    color: rgba(255, 255, 255, 0.58);
+}
+
+#contactForm input:focus,
+#contactForm textarea:focus {
+    border-color: #65baff;
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: 0 0 0 3px rgba(101, 186, 255, 0.12);
+}
+
+#contactForm button {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    min-width: 160px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #159bd7;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#contactForm button:hover {
+    background: #087fba;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    #contactForm {
+        grid-template-columns: 1fr;
+    }
+
+    #contactForm input,
+    #contactForm textarea,
+    #contactForm button {
+        grid-column: 1;
+        width: 100%;
+    }
+}
+
+
+/* ===== SERTIFIKAT KEGIATAN ===== */
+
+#validasi-sertifikat {
+    background: #f1f6fc;
+}
+
+#validasi-sertifikat .certificate-card {
+    max-width: 850px;
+    margin: 40px auto 0;
+    background: #ffffff;
+    border: 1px solid #e5edf7;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(11, 21, 48, 0.09);
+}
+
+#validasi-sertifikat .certificate-header {
+    background: linear-gradient(120deg, #0b1530, #14549a);
+    color: #ffffff;
+    text-align: center;
+    padding: 35px 25px;
+}
+
+#validasi-sertifikat .certificate-header h3 {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+#validasi-sertifikat .certificate-header p {
+    color: #dceaff;
+    font-size: 14px;
+    margin: 0;
+}
+
+#validasi-sertifikat .certificate-content {
+    padding: 35px 40px 40px;
+}
+
+#validasi-sertifikat .certificate-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    background: #f8fafc;
+    border: 1px solid #dce6f2;
+    border-radius: 12px;
+    transition: .25s ease;
+}
+
+#validasi-sertifikat .certificate-search:focus-within {
+    border-color: #168bd0;
+    box-shadow: 0 0 0 4px rgba(22, 139, 208, .10);
+}
+
+#validasi-sertifikat .certificate-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 13px 15px;
+    color: #26334b;
+    font-size: 14px;
+}
+
+#validasi-sertifikat .certificate-search input::placeholder {
+    color: #94a3b8;
+}
+
+#validasi-sertifikat .certificate-search button {
+    flex-shrink: 0;
+    border: none;
+    border-radius: 9px;
+    padding: 14px 27px;
+    background: #078bd0;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+#validasi-sertifikat .certificate-search button:hover {
+    background: #086eb0;
+    transform: translateY(-1px);
+}
+
+#validasi-sertifikat .certificate-hint {
+    margin-top: 13px;
+    color: #8491a5;
+    font-size: 12px;
+}
+
+#validasi-sertifikat .certificate-result {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f8fbff;
+    border: 1px solid #e1eaf5;
+    border-radius: 12px;
+}
+
+#validasi-sertifikat .certificate-result h3 {
+    color: #14549a;
+    margin-bottom: 15px;
+}
+
+#validasi-sertifikat .certificate-result p {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #475569;
+}
+
+#validasi-sertifikat .certificate-status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #fff4d6;
+    color: #946200;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#validasi-sertifikat .certificate-empty {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #fff1f2;
+    color: #be123c;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    #validasi-sertifikat .certificate-content {
+        padding: 25px 18px;
+    }
+
+    #validasi-sertifikat .certificate-header h3 {
+        font-size: 20px;
+    }
+
+    #validasi-sertifikat .certificate-search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #validasi-sertifikat .certificate-search button {
+        width: 100%;
+    }
+}
+
+
+/* ===== DESAIN KOLOM PENCARIAN SERTIFIKAT ===== */
+
+.certificate-search-area {
+    max-width: 760px;
+    margin: auto;
+}
+
+.certificate-label {
+    display: block;
+    color: #26334b;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.certificate-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.certificate-category {
+    padding: 10px 17px;
+    border: 1px solid #dce6f2;
+    border-radius: 30px;
+    background: #fff;
+    color: #52627a;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.certificate-category:hover,
+.certificate-category.active {
+    background: #e8f4ff;
+    color: #087fc1;
+    border-color: #087fc1;
+}
+
+.certificate-search {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #dce6f2;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(11, 21, 48, .06);
+}
+
+.certificate-input-wrap {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 12px;
+    padding: 0 15px;
+    min-width: 0;
+}
+
+.certificate-input-wrap i {
+    color: #8b9bb0;
+    font-size: 17px;
+}
+
+.certificate-input-wrap input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 14px 0;
+    font-size: 14px;
+    color: #26334b;
+}
+
+.certificate-input-wrap input::placeholder {
+    color: #a0acbb;
+}
+
+.certificate-search button[type="submit"] {
+    border: none;
+    border-radius: 10px;
+    padding: 0 23px;
+    background: #087fc1;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.certificate-search button[type="submit"]:hover {
+    background: #0868a0;
+}
+
+.certificate-hint {
+    margin-top: 13px;
+    color: #8996a8;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .certificate-categories {
+        gap: 7px;
+    }
+
+    .certificate-category {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .certificate-search {
+        flex-direction: column;
+    }
+
+    .certificate-search button[type="submit"] {
+        padding: 14px;
+    }
+}
+

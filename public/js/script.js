@@ -1,5 +1,5 @@
 
-const DATA = window.MASIF_DATA;
+const DATA = window.MASIF_DATA || {};
 
 /* Pengganti replaceChildren */
 function setChildren(parent, node) {
@@ -284,69 +284,57 @@ function renderAll() {
   /* Grafik prestasi */
   renderPrestasiChart($("panel-prestasi"));
 
-  /* Informasi rekrutmen */
-  const r = DATA.rekrutmen;
-  const slot = $("rekrutmenInfo");
 
-  if (!r) {
-    renderEmpty(slot);
-  } else {
-    const box = el("div", "recruit");
-    const open = r.dibuka === true;
+  /* Agenda kegiatan */
+  const agendaSlot = $("agendaList");
+  const agendas = Array.isArray(DATA.agenda) ? DATA.agenda : [];
 
-    const st = el("span", "badge " + (open ? "" : "badge-off"));
-    st.append(
-      icon(open ? "fa-circle-check" : "fa-clock"),
-      document.createTextNode(
-        open ? " Pendaftaran dibuka" : " Pendaftaran belum dibuka"
-      )
-    );
+  if (agendaSlot) {
+    if (!agendas.length) {
+      renderEmpty(agendaSlot);
+    } else {
+      renderCards(agendaSlot, agendas, a => {
+        const c = el("article");
 
-    box.append(st);
+        const meta = [a.tanggal, a.lokasi].filter(Boolean).join(" • ");
+        if (meta) c.append(el("div", "meta", meta));
 
-    if (!open && r.periodeBerikutnya) {
-      box.append(
-        el("p", "recruit-next", "Periode berikutnya: " + r.periodeBerikutnya)
-      );
-    }
+        c.append(
+          el("h3", null, a.nama || a.judul || "Agenda Kegiatan")
+        );
 
-    const grid = el("div", "recruit-grid");
+        if (a.deskripsi) {
+          c.append(el("p", null, a.deskripsi));
+        }
 
-    [
-      ["fa-list-check", "Persyaratan", r.persyaratan],
-      ["fa-calendar-days", "Jadwal", r.jadwal],
-      ["fa-route", "Tata Cara", r.tataCara]
-    ].forEach(([ic, t, items]) => {
-      const col = el("div", "card");
-      const h = el("h3");
+        const links = el("div", "agenda-links");
 
-      h.append(icon(ic), document.createTextNode(" " + t));
-      col.append(h);
+      if (a.sertifikatPanitia) {
+        const link = el("a", "text-link", "Sertifikat Panitia ");
+        link.href = a.sertifikatPanitia;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.append(icon("fa-arrow-up-right-from-square"));
+        links.append(link);
+      }
 
-      const ul = el("ul", "recruit-list");
+      if (a.sertifikatPeserta) {
+        const link = el("a", "text-link", "Sertifikat Peserta ");
+        link.href = a.sertifikatPeserta;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.append(icon("fa-arrow-up-right-from-square"));
+        links.append(link);
+      }
 
-      (items || []).forEach(x => {
-        ul.append(el("li", null, x));
+      if (links.children.length) {
+        c.append(links);
+      }
+        return c;
       });
-
-      col.append(ul);
-      grid.append(col);
-    });
-
-    box.append(grid);
-
-    if (r.link) {
-      const l = el("a", "btn btn-dark", "Buka Info Pendaftaran ");
-      l.href = r.link;
-      l.target = "_blank";
-      l.rel = "noopener";
-      l.append(icon("fa-arrow-up-right-from-square"));
-      box.append(l);
     }
-
-    setChildren(slot, box);
   }
-}
+} // Penutup function renderAll()
 
 /* Inisialisasi halaman setelah HTML selesai dimuat */
 document.addEventListener("DOMContentLoaded", () => {
@@ -477,4 +465,54 @@ document.addEventListener("DOMContentLoaded", () => {
       n.focus();
     });
   });
+});
+
+/* Formulir Kontak */
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const nama = document.getElementById("contactName").value.trim();
+    const email = document.getElementById("contactEmail").value.trim();
+    const pesan = document.getElementById("contactMessage").value.trim();
+
+    if (!nama || !email || !pesan) {
+      alert("Mohon lengkapi semua data.");
+      return;
+    }
+
+    alert("Terima kasih, " + nama + "! Formulir berhasil divalidasi.");
+
+    contactForm.reset();
+  });
+}
+
+
+/* ===== KATEGORI PENCARIAN SERTIFIKAT ===== */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const categories = document.querySelectorAll(".certificate-category");
+    const input = document.getElementById("certificateKeyword");
+
+    if (!input || !categories.length) return;
+
+    const placeholders = {
+        nama: "Masukkan nama peserta...",
+        kegiatan: "Masukkan nama kegiatan...",
+        nomor: "Masukkan nomor sertifikat..."
+    };
+
+    let selectedType = "nama";
+
+    categories.forEach(button => {
+        button.addEventListener("click", function () {
+            categories.forEach(item => item.classList.remove("active"));
+
+            this.classList.add("active");
+            selectedType = this.dataset.type;
+            input.placeholder = placeholders[selectedType];
+        });
+    });
 });
