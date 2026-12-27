@@ -68,7 +68,7 @@ class ProgramKerjaForm
                     ->schema([
                         Toggle::make('tampil_publik')
                             ->label('Tampilkan di website publik')
-                            ->helperText('Baru tampil di website jika statusnya juga Terlaksana.')
+                            ->helperText('Terlaksana: tampil di bagian Program Kerja. Direncanakan atau Berjalan: tampil di bagian Agenda.')
                             ->default(false),
                     ]),
             ]);

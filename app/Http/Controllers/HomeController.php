@@ -28,6 +28,20 @@ class HomeController extends Controller
             ])
             ->all();
 
+        $agenda = ProgramKerja::query()
+            ->where('tampil_publik', true)
+            ->whereIn('status', ['direncanakan', 'berjalan'])
+            ->orderBy('tanggal_mulai')
+            ->limit(6)
+            ->get()
+            ->map(fn (ProgramKerja $p): array => [
+                'nama' => $p->nama,
+                'tanggal' => $this->formatTanggal($p->tanggal_mulai, $p->tanggal_selesai).' • '.(ProgramKerja::JENIS_KEGIATAN[$p->jenis_kegiatan] ?? $p->jenis_kegiatan),
+                'jenis' => ProgramKerja::JENIS_KEGIATAN[$p->jenis_kegiatan] ?? $p->jenis_kegiatan,
+                'deskripsi' => $p->deskripsi ?? '',
+            ])
+            ->all();
+
         // Berita publik: hanya yang berstatus terbit.
         $berita = Berita::query()
             ->terbit()
@@ -69,6 +83,7 @@ class HomeController extends Controller
                     ['nama' => 'Nama Kadiv (contoh)', 'jabatan' => 'Kepala Divisi', 'divisi' => 'Humas & Media'],
                 ],
                 'proker' => $proker,
+                'agenda' => $agenda,
                 'berita' => $berita,
                 'galeri' => $galeri,
                 'prestasi' => [
