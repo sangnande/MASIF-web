@@ -24,13 +24,11 @@ class DashboardSekretaris extends Dashboard
     protected static ?int $navigationSort = -1;
 
     /**
-     * Pembatasan akses dikumpulkan di satu tempat ini.
-     * Sementara: semua akun yang sudah login dan disetujui boleh membuka.
-     * Nanti diganti dengan pengecekan role Sekretaris dari Kelompok 2.
+     * Pembatasan akses dashboard mengikuti permission Program Kerja.
      */
     public static function canAccess(): bool
     {
-        return auth()->check();
+        return auth()->user()?->hasPermission('proker.manage') ?? false;
     }
 
     /**
