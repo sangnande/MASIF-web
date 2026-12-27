@@ -43,7 +43,7 @@ class PermissionResource extends Resource
 
     public static function canViewAny(): bool
     {
-        return auth()->user()?->hasPermission('user.manage') ?? false;
+        return auth()->user()?->hasPermission('role.assign') ?? false;
     }
 
     public static function canCreate(): bool

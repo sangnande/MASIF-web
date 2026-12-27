@@ -25,4 +25,34 @@ class ProgramKerjaPolicy extends PermissionPolicy
     {
         return $this->viewAny($user);
     }
+
+    public function delete(User $user): bool
+    {
+        return $user->hasPermission('proker.archive');
+    }
+
+    public function restore(User $user): bool
+    {
+        return $user->hasPermission('proker.archive');
+    }
+
+    public function deleteAny(User $user): bool
+    {
+        return $user->hasPermission('proker.archive');
+    }
+
+    public function restoreAny(User $user): bool
+    {
+        return $user->hasPermission('proker.archive');
+    }
+
+    public function forceDelete(User $user): bool
+    {
+        return false;
+    }
+
+    public function forceDeleteAny(User $user): bool
+    {
+        return false;
+    }
 }

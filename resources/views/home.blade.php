@@ -33,7 +33,8 @@
             <li><a href="#struktur">Organisasi</a></li>
             <li><a href="#proker">Program Kerja</a></li>
             <li><a href="#publikasi">Publikasi</a></li>
-            <li><a href="#rekrutmen">Rekrutmen</a></li>
+            <li><a href="#agenda">Agenda</a></li>
+            <li><a href="#validasi-sertifikat">Sertifikat Kegiatan</a></li>
             <li><a href="#kontak">Kontak</a></li>
             <li class="nav-cta"><a href="#portal" class="btn-login">Portal Internal <i class="fas fa-lock"></i></a></li>
         </ul>
@@ -72,16 +73,11 @@
             <div class="hero-card">
                 <img src="{{ asset('assets/logo-masif.png') }}" alt="Logo HMPS MASIF" class="hero-logo-main">
                 <h2>INFORMATION<br>SYSTEM</h2>
-                <p>Connect • Create • Innovate</p>
-                <div class="hero-divider"></div>
                 <div class="hero-uni">
                     <img src="{{ asset('assets/logo-unipma.png') }}" alt="Logo Universitas PGRI Madiun">
                     <span>UNIVERSITAS PGRI MADIUN</span>
                 </div>
             </div>
-            <div class="chip chip-one"><i class="fas fa-users"></i> One Family, One Vision</div>
-            <div class="chip chip-two"><i class="fas fa-code"></i> Create</div>
-        </div>
     </div>
     <a href="#profil" class="scroll-hint" aria-label="Gulir ke bawah"><i class="fas fa-chevron-down"></i></a>
 </section>
@@ -90,32 +86,150 @@
     <div class="section-heading reveal">
         <span class="section-tag">TENTANG KAMI</span>
         <h2>Mengenal <span>MASIF</span></h2>
-        <p>Kenali lebih dekat organisasi mahasiswa Sistem Informasi UNIPMA.</p>
+        <p>Kenali identitas, perjalanan, dan semangat organisasi mahasiswa Sistem Informasi UNIPMA.</p>
     </div>
 
+    <!-- Pengenalan MASIF -->
     <div class="profile-card reveal">
-        <div class="profile-logo"><img src="{{ asset('assets/logo-masif.png') }}" alt="Logo HMPS MASIF"></div>
+        <div class="profile-logo">
+            <img src="{{ asset('assets/logo-masif.png') }}" alt="Logo HMPS MASIF">
+        </div>
+
         <div class="profile-text">
             <h3>Himpunan Mahasiswa Sistem Informasi</h3>
-            <p>HMPS MASIF merupakan organisasi mahasiswa Program Studi Sistem Informasi Universitas PGRI Madiun yang menjadi wadah pengembangan potensi, kreativitas, komunikasi, serta kolaborasi mahasiswa.</p>
-            <a href="#kontak" class="text-link">Hubungi Kami <i class="fas fa-arrow-right"></i></a>
+            <p>
+                HMPS MASIF (Mahasiswa Sistem Informasi) merupakan organisasi
+                mahasiswa Program Studi Sistem Informasi Universitas PGRI Madiun.
+                MASIF menjadi wadah bagi mahasiswa untuk mengembangkan potensi,
+                kreativitas, komunikasi, dan kolaborasi.
+            </p>
+            <a href="#kontak" class="text-link">
+                Hubungi Kami <i class="fas fa-arrow-right"></i>
+            </a>
         </div>
     </div>
 
-    <ul class="pillars">
-        <li class="reveal"><i class="fas fa-face-smile"></i><strong>Positif</strong><span>Bersikap dan berpikir positif dalam setiap langkah.</span></li>
-        <li class="reveal"><i class="fas fa-gears"></i><strong>Produktif</strong><span>Terus berkarya dan menghasilkan hal bermanfaat.</span></li>
-        <li class="reveal"><i class="fas fa-trophy"></i><strong>Prestasi</strong><span>Mengukir capaian untuk diri dan organisasi.</span></li>
-    </ul>
-</section>
+    <!-- Sejarah MASIF -->
+    <div class="history-block reveal">
+        <div class="history-heading">
+            <span class="section-tag">PERJALANAN ORGANISASI</span>
+            <h3>Sejarah <span>MASIF</span></h3>
+            <p>
+                Mengenal latar belakang perkembangan Program Studi Sistem Informasi
+                dan terbentuknya wadah kemahasiswaan MASIF.
+            </p>
+        </div>
 
-<section class="section alt" id="struktur">
-    <div class="section-heading reveal">
-        <span class="section-tag">KEPENGURUSAN</span>
-        <h2>Struktur <span>Organisasi</span></h2>
-        <p>Kenali jajaran kepengurusan HMPS MASIF.</p>
+        <div class="history-timeline">
+            <article class="history-item">
+                <span class="history-number">01</span>
+                <div>
+                    <h4>Awal Berdirinya Program Studi</h4>
+                    <p>
+                        Program Studi Sistem Informasi Universitas PGRI Madiun
+                        berdiri pada 3 Januari 2017 berdasarkan SK Menristekdikti
+                        No. 1/KPT/I/2017.
+                    </p>
+                </div>
+            </article>
+
+            <article class="history-item">
+                <span class="history-number">02</span>
+                <div>
+                    <h4>Perkembangan Lingkungan Akademik</h4>
+                    <p>
+                        Program Studi Sistem Informasi menjadi bagian dari
+                        Fakultas Teknik UNIPMA setelah penggabungan institusi
+                        pendidikan yang membentuk Universitas PGRI Madiun.
+                    </p>
+                </div>
+            </article>
+
+            <article class="history-item">
+                <span class="history-number">03</span>
+                <div>
+                    <h4>Terbentuknya MASIF</h4>
+                    <p>
+                        MASIF hadir sebagai wadah kemahasiswaan tingkat program
+                        studi untuk menampung aspirasi, kreativitas, serta
+                        pengembangan diri mahasiswa Sistem Informasi.
+                    </p>
+                </div>
+            </article>
+        </div>
     </div>
-    <div class="content-slot" id="strukturList" data-empty-icon="fa-sitemap" data-empty-title="Struktur Kepengurusan" data-empty-text="Informasi struktur organisasi belum tersedia."></div>
+
+    <!-- Jargon utama 3P -->
+    <div class="jargon-section reveal">
+        <div class="jargon-heading">
+            <span class="section-tag">IDENTITAS DAN SEMANGAT KAMI</span>
+            <h3>Jargon Utama <span>MASIF</span></h3>
+            <p>
+                Tiga semangat yang menjadi landasan mahasiswa MASIF
+                dalam berorganisasi, berkarya, dan meraih pencapaian.
+            </p>
+        </div>
+
+        <div class="jargon-grid">
+            <article class="jargon-card">
+                <div class="jargon-icon">
+                    <i class="fas fa-face-smile"></i>
+                </div>
+                <span class="jargon-index">01</span>
+                <h4>Positif</h4>
+                <p>
+                    Membentuk pola pikir dan sikap positif dalam
+                    menghadapi tantangan serta menjalankan organisasi.
+                </p>
+            </article>
+
+            <article class="jargon-card">
+                <div class="jargon-icon">
+                    <i class="fas fa-gears"></i>
+                </div>
+                <span class="jargon-index">02</span>
+                <h4>Produktif</h4>
+                <p>
+                    Terus berkarya, berinovasi, dan menghasilkan
+                    kegiatan yang bermanfaat.
+                </p>
+            </article>
+
+            <article class="jargon-card">
+                <div class="jargon-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <span class="jargon-index">03</span>
+                <h4>Prestasi</h4>
+                <p>
+                    Mengembangkan potensi dan mengukir pencapaian
+                    bagi diri sendiri maupun organisasi.
+                </p>
+            </article>
+        </div>
+
+<section class="section alt struktur-section" id="struktur">
+    <div class="struktur-container">
+
+        <div class="section-heading reveal">
+            <span class="section-tag">KEPENGURUSAN</span>
+            <h2>Struktur <span>Organisasi</span></h2>
+            <p>
+                Kenali jajaran kepengurusan HMPS MASIF yang berperan
+                dalam menjalankan organisasi dan mengembangkan
+                potensi mahasiswa Sistem Informasi.
+            </p>
+        </div>
+
+        <div
+            class="content-slot struktur-list"
+            id="strukturList"
+            data-empty-icon="fa-sitemap"
+            data-empty-title="Struktur Kepengurusan"
+            data-empty-text="Informasi struktur organisasi belum tersedia."
+        ></div>
+
+    </div>
 </section>
 
 <section class="section" id="proker">
@@ -145,13 +259,99 @@
     <div role="tabpanel" id="panel-prestasi" aria-labelledby="tab-prestasi" class="content-slot" hidden data-empty-icon="fa-trophy" data-empty-title="Belum Ada Prestasi" data-empty-text="Informasi prestasi belum tersedia."></div>
 </section>
 
-<section class="section" id="rekrutmen">
+<section class="section" id="agenda">
     <div class="section-heading reveal">
-        <span class="section-tag">BERGABUNG</span>
-        <h2>Informasi <span>Rekrutmen</span></h2>
-        <p>Informasi penerimaan anggota baru HMPS MASIF.</p>
+        <span class="section-tag">JADWAL DAN INFORMASI KEGIATAN</span>
+        <h2>Agenda <span>Kegiatan</span></h2>
+        <p>
+            Temukan informasi jadwal dan kegiatan HMPS MASIF.
+            Untuk kegiatan tertentu, tersedia akses sertifikat
+            bagi panitia dan peserta yang telah mengikuti kegiatan.
+        </p>
     </div>
-    <div class="content-slot" id="rekrutmenInfo" data-empty-icon="fa-user-plus" data-empty-title="Rekrutmen Belum Dibuka" data-empty-text="Informasi persyaratan, jadwal, dan tata cara akan diumumkan di sini."></div>
+
+    <div class="content-slot" id="agendaList"
+         data-empty-icon="fa-calendar-days"
+         data-empty-title="Belum Ada Agenda Kegiatan"
+         data-empty-text="Informasi agenda kegiatan akan ditampilkan di sini.">
+    </div>
+</section>
+
+<section class="section alt" id="rekrutmen">
+    <div class="section-heading reveal">
+        <span class="section-tag">INFORMASI ORGANISASI</span>
+        <h2>Informasi <span>Rekrutmen</span></h2>
+        <p>Informasi pendaftaran dan jadwal rekrutmen anggota MASIF.</p>
+    </div>
+    <div class="content-slot" id="rekrutmenInfo"
+         data-empty-icon="fa-users"
+         data-empty-title="Informasi Rekrutmen"
+         data-empty-text="Informasi rekrutmen belum tersedia.">
+    </div>
+</section>
+
+<!-- VALIDASI SERTIFIKAT -->
+<!-- SERTIFIKAT KEGIATAN -->
+    <section class="section alt" id="validasi-sertifikat">
+    <div class="section-heading reveal">
+        <span class="section-tag">DOKUMENTASI KEGIATAN</span>
+        <h2>Sertifikat <span>Kegiatan</span></h2>
+        <p>
+            Temukan sertifikat dari berbagai kegiatan yang diselenggarakan
+            oleh HMPS MASIF. Cari sertifikat berdasarkan nama peserta,
+            nama kegiatan, atau nomor sertifikat.
+        </p>
+    </div>
+
+    <div class="certificate-card">
+        <div class="certificate-header">
+           <h3>Temukan Sertifikatmu</h3>
+            <p>Cari sertifikat kegiatan HMPS MASIF dengan mudah.</p>
+        </div>
+
+        <div class="certificate-content">
+
+<div class="certificate-search-area">
+
+    <label class="certificate-label">Cari berdasarkan</label>
+
+    <div class="certificate-categories">
+        <button type="button" class="certificate-category active" data-type="nama">
+            Nama Peserta
+        </button>
+        <button type="button" class="certificate-category" data-type="kegiatan">
+            Nama Kegiatan
+        </button>
+        <button type="button" class="certificate-category" data-type="nomor">
+            Nomor Sertifikat
+        </button>
+    </div>
+
+    <form id="certificateForm" class="certificate-search">
+        <div class="certificate-input-wrap">
+            <i class="fas fa-search"></i>
+            <input
+                type="text"
+                id="certificateKeyword"
+                placeholder="Masukkan nama peserta..."
+                minlength="5"
+                required
+            >
+        </div>
+
+        <button type="submit">
+            <i class="fas fa-search"></i>
+            Cari Sertifikat
+        </button>
+    </form>
+
+    <p class="certificate-hint">
+        Contoh: Ananda Putri Hapsari atau MASIF-2026-001
+    </p>
+
+    <div id="certificateResult"></div>
+    </div>
+    </div>
 </section>
 
 <section class="portal" id="portal">
@@ -160,11 +360,71 @@
         <h2>Khusus Pengurus,<br>Anggota & Pembina.</h2>
         <p>Portal internal memerlukan login dan menampilkan menu sesuai peran serta hak akses.</p>
     </div>
-    <a href="{{ url('/admin/login') }}" class="btn btn-white">Masuk Portal <i class="fas fa-arrow-right"></i></a>
+        <a href="{{ url('/admin/login') }}" class="btn btn-white">Masuk Portal <i class="fas fa-arrow-right"></i></a>
+</section>
+
+
+<section class="contact-section" id="kontak">
+    <div class="contact-container">
+
+        <div class="contact-content">
+            <span class="contact-tag">HUBUNGI KAMI</span>
+            <h2>Let's Connect<br>with <span>MASIF!</span></h2>
+
+            <p>
+                Punya pertanyaan, ide, atau ingin berkolaborasi
+                dengan HMPS MASIF? Kami siap mendengarkan pesanmu.
+            </p>
+
+            <div class="contact-info">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <strong>Get in Touch</strong>
+                    <span>Hubungi kami melalui formulir pesan.</span>
+                </div>
+            </div>
+        </div>
+
+            <form id="contactForm">
+        <input
+            type="text"
+            id="contactName"
+            name="nama"
+            placeholder="Nama lengkap"
+            maxlength="100"
+            required
+        >
+
+        <input
+            type="email"
+            id="contactEmail"
+            name="email"
+            placeholder="Alamat email"
+            maxlength="150"
+            required
+        >
+
+        <textarea
+            id="contactMessage"
+            name="pesan"
+            placeholder="Tulis pesanmu di sini..."
+            rows="4"
+            maxlength="2000"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Kirim Pesan <i class="fas fa-paper-plane"></i>
+        </button>
+        </form>
+        </div>
+    </div>
 </section>
 </main>
 
-<footer id="kontak">
+<footer>
     <div class="footer-content">
         <div>
             <div class="footer-brand"><img src="{{ asset('assets/logo-masif.png') }}" alt=""><h2>MASIF<span>.</span></h2></div>
@@ -177,17 +437,28 @@
             <a href="#struktur">Organisasi</a>
             <a href="#proker">Program Kerja</a>
             <a href="#publikasi">Publikasi</a>
-            <a href="#rekrutmen">Rekrutmen</a>
+            <a href="#agenda">Agenda Kegiatan</a>
         </nav>
         <div>
-            <h3>Media Sosial</h3>
-            <a href="https://www.instagram.com/masifunipma/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram MASIF">
-            <i class="fab fa-instagram"></i> Instagram MASIF
+
+    <h3>Media Sosial</h3>
+
+    <a href="https://www.instagram.com/masifunipma/" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-instagram"></i> Instagram: masifunipma
     </a>
-</div>
+
+    <a href="https://www.youtube.com/results?search_query=Masif+Unipma" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-youtube"></i> YouTube: Masif Unipma
+    </a>
+
+    <a href="https://www.tiktok.com/@masif_unipma" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-tiktok"></i> TikTok: @masif_unipma
+    </a>
+
+    <a href="mailto:masif.unipma@gmail.com">
+        <i class="fas fa-envelope"></i> Email: masif.unipma@gmail.com
+    </a>
+        </div>
     </div>
     <div class="copyright">&copy; <span id="year">{{ now()->year }}</span> HMPS MASIF UNIPMA. All Rights Reserved.</div>
 </footer>
@@ -198,6 +469,8 @@
 </dialog>
 
 <script>window.MASIF_DATA = @json($data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script src="{{ asset('js/script.js') }}"></script>
 </body>
 </html>
