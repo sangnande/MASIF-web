@@ -541,29 +541,105 @@ if (contactForm) {
 }
 
 
-/* ===== KATEGORI PENCARIAN SERTIFIKAT ===== */
+/* ===== PENCARIAN SERTIFIKAT BERDASARKAN KEGIATAN ===== */
 
-document.addEventListener("DOMContentLoaded", function () {
-    const categories = document.querySelectorAll(".certificate-category");
-    const input = document.getElementById("certificateKeyword");
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("certificateForm");
+  const input = document.getElementById("certificateKeyword");
+  const result = document.getElementById("certificateResult");
 
-    if (!input || !categories.length) return;
+  if (!form || !input || !result) return;
 
-    const placeholders = {
-        nama: "Masukkan nama peserta...",
-        kegiatan: "Masukkan nama kegiatan...",
-        nomor: "Masukkan nomor sertifikat..."
-    };
+  const showMessage = message => {
+    const box = el("p", "certificate-empty", message);
+    setChildren(result, box);
+  };
 
-    let selectedType = "nama";
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
 
-    categories.forEach(button => {
-        button.addEventListener("click", function () {
-            categories.forEach(item => item.classList.remove("active"));
+    const query = input.value.trim();
+    if (query.length < 3) {
+      showMessage("Masukkan minimal 3 huruf untuk mencari.");
+      return;
+    }
 
-            this.classList.add("active");
-            selectedType = this.dataset.type;
-            input.placeholder = placeholders[selectedType];
-        });
-    });
+    const button = form.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    showMessage("Sedang mencari sertifikat...");
+
+    try {
+      const url = new URL(form.action, window.location.origin);
+      url.searchParams.set("q", query);
+
+      const response = await fetch(url, {
+        headers: { Accept: "application/json" }
+      });
+      const payload = await response.json();
+
+      if (!response.ok) {
+        showMessage(payload.message || "Pencarian gagal. Silakan coba lagi.");
+        return;
+      }
+
+      const certificates = Array.isArray(payload.data) ? payload.data : [];
+      if (!certificates.length) {
+        showMessage("Sertifikat untuk proker atau kegiatan tersebut tidak ditemukan.");
+        return;
+      }
+
+      const wrapper = el("div", "certificate-result");
+      const table = el("table", "certificate-table");
+      const head = el("thead");
+      const headerRow = el("tr");
+
+      ["No", "Nama Proker / Kegiatan", "Sertifikat"].forEach(label => {
+        const cell = el("th", null, label);
+        cell.scope = "col";
+        headerRow.append(cell);
+      });
+
+      head.append(headerRow);
+      table.append(head);
+
+      const body = el("tbody");
+      certificates.forEach((certificate, index) => {
+        const row = el("tr");
+        row.append(
+          el("td", null, String(index + 1)),
+          el("td", null, certificate.nama_kegiatan || "")
+        );
+
+        const linkCell = el("td");
+        let driveUrl;
+        try {
+          driveUrl = new URL(String(certificate.link_drive || ""));
+        } catch {
+          driveUrl = null;
+        }
+
+        if (driveUrl && driveUrl.protocol === "https:" && driveUrl.hostname === "drive.google.com") {
+          const link = el("a", "btn btn-dark certificate-open-link", "Buka Folder");
+          link.href = driveUrl.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          linkCell.append(link);
+        } else {
+          linkCell.textContent = "Link tidak tersedia";
+        }
+
+        row.append(linkCell);
+        body.append(row);
+      });
+
+      table.append(body);
+      wrapper.append(table);
+      setChildren(result, wrapper);
+    } catch (error) {
+      console.error("Pencarian sertifikat gagal:", error);
+      showMessage("Pencarian gagal karena terjadi gangguan. Silakan coba lagi.");
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
 });
