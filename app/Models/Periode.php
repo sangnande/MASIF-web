@@ -7,19 +7,16 @@ use Illuminate\Database\Eloquent\Model;
 class Periode extends Model
 {
     protected $primaryKey = 'id_periode';
+    protected $fillable = ['nama_periode', 'tanggal_mulai', 'tanggal_selesai', 'status'];
+    protected $casts = ['tanggal_mulai' => 'date', 'tanggal_selesai' => 'date'];
 
-    protected $fillable = [
-        'nama_periode',
-        'tanggal_mulai',
-        'tanggal_berakhir',
-        'status',
-    ];
-
-    protected function casts(): array
+    public function divisis()
     {
-        return [
-            'tanggal_mulai' => 'date',
-            'tanggal_berakhir' => 'date',
-        ];
+        return $this->hasMany(Divisi::class, 'id_periode', 'id_periode');
+    }
+
+    public function jabatans()
+    {
+        return $this->hasMany(Jabatan::class, 'id_periode', 'id_periode');
     }
 }

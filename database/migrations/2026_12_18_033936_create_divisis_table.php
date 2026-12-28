@@ -6,20 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('divisis', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_divisi');
+            $table->foreignId('id_periode')->constrained('periodes', 'id_periode')->restrictOnDelete();
+            $table->string('nama_divisi');
+            $table->text('deskripsi')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('divisis');
