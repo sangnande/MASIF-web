@@ -277,19 +277,6 @@
     </div>
 </section>
 
-<section class="section alt" id="rekrutmen">
-    <div class="section-heading reveal">
-        <span class="section-tag">INFORMASI ORGANISASI</span>
-        <h2>Informasi <span>Rekrutmen</span></h2>
-        <p>Informasi pendaftaran dan jadwal rekrutmen anggota MASIF.</p>
-    </div>
-    <div class="content-slot" id="rekrutmenInfo"
-         data-empty-icon="fa-users"
-         data-empty-title="Informasi Rekrutmen"
-         data-empty-text="Informasi rekrutmen belum tersedia.">
-    </div>
-</section>
-
 <!-- VALIDASI SERTIFIKAT -->
 <!-- SERTIFIKAT KEGIATAN -->
     <section class="section alt" id="validasi-sertifikat">
