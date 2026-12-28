@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Contracts\AuditLogWriter;
 use App\Models\Anggota;
 use App\Models\AturanPoin;
 use App\Models\Periode;
@@ -12,6 +13,8 @@ use RuntimeException;
 
 class PoinService
 {
+    public function __construct(private readonly AuditLogWriter $auditLog) {}
+
     public function finalisasi(SesiAbsensi $sesi, array $idHadir, int $idUser): void
     {
         DB::transaction(function () use ($sesi, $idHadir, $idUser) {
@@ -50,6 +53,11 @@ class PoinService
             }
 
             $sesi->update(['status' => 'final']);
+
+            DB::afterCommit(fn () => $this->auditLog->record('sesi_absensi.finalized', [
+                'actor_user_id' => $idUser,
+                'sesi_id' => $sesi->id_sesi,
+            ]));
         });
     }
 
@@ -59,9 +67,18 @@ class PoinService
             throw new RuntimeException('Aturan ini bukan poin tambahan.');
         }
 
-        return Poin::firstOrCreate(
+        $poin = Poin::firstOrCreate(
             ['id_sesi' => $sesi->id_sesi, 'id_anggota' => $anggota->id_anggota, 'id_aturan_poin' => $aturan->id_aturan_poin],
             ['id_user_pencatat' => $idUser, 'tanggal' => $sesi->tanggal, 'jumlah_poin' => $aturan->nilai_poin, 'keterangan' => $keterangan]
         );
+
+        if ($poin->wasRecentlyCreated) {
+            $this->auditLog->record('poin.added', [
+                'actor_user_id' => $idUser,
+                'poin_id' => $poin->id_poin,
+            ]);
+        }
+
+        return $poin;
     }
 }
