@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Support\AuditLogPresenter;
 
 class AuditLog extends Model
 {
@@ -33,5 +34,22 @@ class AuditLog extends Model
     public function actor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'actor_user_id');
+    }
+
+    public function getBeforeDisplayAttribute(): string
+    {
+        return app(AuditLogPresenter::class)
+            ->snapshot($this->before, $this->action, 'before');
+    }
+
+    public function getAfterDisplayAttribute(): string
+    {
+        return app(AuditLogPresenter::class)
+            ->snapshot($this->after, $this->action, 'after');
+    }
+
+    public function getContextDisplayAttribute(): string
+    {
+        return app(AuditLogPresenter::class)->context($this->context);
     }
 }

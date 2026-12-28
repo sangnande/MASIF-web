@@ -115,4 +115,54 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->hasRole('Super Admin');
     }
+
+    public function canViewAnggaran(): bool
+    {
+        return $this->isSuperAdmin()
+            || $this->hasPermission('anggaran.view')
+            || $this->activeRoles()->isNotEmpty();
+    }
+
+    public function canManageAnggaran(): bool
+    {
+        return $this->isSuperAdmin()
+            || ($this->hasRole('Admin Keuangan') && $this->hasPermission('anggaran.manage'));
+    }
+
+    public function canManageIuranKas(): bool
+    {
+        return $this->isSuperAdmin()
+            || ($this->hasRole('Admin Keuangan') && $this->hasPermission('iuran.manage'));
+    }
+
+    public function canViewIuranKas(): bool
+    {
+        if ($this->isSuperAdmin() || $this->canManageIuranKas()) {
+            return true;
+        }
+
+        if (! $this->hasRole('Anggota') || ! $this->hasPermission('iuran.view')) {
+            return false;
+        }
+
+        return $this->activeRoles()
+            ->where('jenis_role', 'admin')
+            ->isEmpty();
+    }
+
+    /**
+     * Tagihan iuran kas milik anggota.
+     */
+    public function iuranKas(): HasMany
+    {
+        return $this->hasMany(IuranKas::class, 'user_id');
+    }
+
+    /**
+     * Pembayaran iuran kas yang dicatat oleh pengguna.
+     */
+    public function pembayaranIuranKas(): HasMany
+    {
+        return $this->hasMany(IuranKasPembayaran::class, 'recorded_by');
+    }
 }

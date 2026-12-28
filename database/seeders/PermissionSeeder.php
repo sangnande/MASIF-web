@@ -16,15 +16,23 @@ class PermissionSeeder extends Seeder
             'prestasi.manage', 'sertifikat.manage', 'sertifikat.open', 'profil.manage',
             'rekrutmen.manage', 'sesi_absensi.manage', 'absensi.manage', 'absensi.view_all',
             'absensi.view_own', 'aturan_poin.manage', 'poin.manage', 'poin.view_all',
-            'poin.view_own', 'keuangan.view', 'anggaran.manage', 'transaksi.manage',
-            'transaksi.cancel', 'auditlog.view',
+            'poin.view_own', 'keuangan.view', 'anggaran.manage', 'anggaran.delete',
+            'anggaran.cancel', 'transaksi.manage', 'transaksi.cancel',
+            'anggaran.view', 'iuran.view', 'iuran.manage', 'auditlog.view',
         ];
 
         foreach ($permissions as $code) {
-            Permission::query()->updateOrCreate(
-                ['kode_permission' => $code],
-                ['nama_permission' => $code, 'deskripsi' => null],
-            );
+            $permission = Permission::query()
+                ->where('kode_permission', $code)
+                ->first();
+
+            if ($permission === null) {
+                Permission::query()->create([
+                    'kode_permission' => $code,
+                    'nama_permission' => $code,
+                    'deskripsi' => null,
+                ]);
+            }
         }
     }
 }
