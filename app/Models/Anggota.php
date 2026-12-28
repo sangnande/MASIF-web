@@ -20,11 +20,11 @@ class Anggota extends Model
         });
 
         static::created(fn (Anggota $a) => app(AuditLogWriter::class)->record('anggota.created', [
-            'actor_user_id' => auth()->id(), 'anggota_id' => $a->id_anggota,
+            'actor_user_id' => auth()->id(), 'entity_type' => Anggota::class, 'entity_id' => $a->id_anggota,
         ]));
 
         static::updated(fn (Anggota $a) => app(AuditLogWriter::class)->record('anggota.updated', [
-            'actor_user_id' => auth()->id(), 'anggota_id' => $a->id_anggota,
+            'actor_user_id' => auth()->id(), 'entity_type' => Anggota::class, 'entity_id' => $a->id_anggota,
             'kolom_diubah' => array_keys($a->getChanges()),
         ]));
     }

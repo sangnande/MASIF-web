@@ -47,7 +47,7 @@ class PoinService
 
             DB::afterCommit(fn () => $this->auditLog->record('sesi_absensi.finalized', [
                 'actor_user_id' => $idUser,
-                'sesi_id' => $sesi->id_sesi,
+                'entity_type' => SesiAbsensi::class, 'entity_id' => $sesi->id_sesi,
             ]));
         });
     }
@@ -84,9 +84,9 @@ class PoinService
 
             DB::afterCommit(fn () => $this->auditLog->record('absensi.corrected', [
                 'actor_user_id' => $idUser,
-                'absensi_id' => $absensi->id_absensi,
-                'sebelum' => $lama,
-                'sesudah' => $baru,
+                'entity_type' => Absensi::class, 'entity_id' => $absensi->id_absensi,
+                'before' => ['status_kehadiran' => $lama],
+                'after' => ['status_kehadiran' => $baru],
             ]));
         });
     }
@@ -109,7 +109,7 @@ class PoinService
         );
 
         if ($poin->wasRecentlyCreated) {
-            $this->auditLog->record('poin.added', ['actor_user_id' => $idUser, 'poin_id' => $poin->id_poin]);
+            $this->auditLog->record('poin.added', ['actor_user_id' => $idUser, 'entity_type' => Poin::class, 'entity_id' => $poin->id_poin]);
         }
 
         return $poin;
