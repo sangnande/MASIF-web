@@ -28,4 +28,8 @@ class Anggota extends Model
     {
         return $this->hasMany(Keanggotaan::class, 'id_anggota', 'id_anggota');
     }
+        public function poins()
+    {
+        return $this->hasMany(Poin::class, 'id_anggota', 'id_anggota');
+    }
 }
