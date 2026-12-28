@@ -35,6 +35,19 @@
     border-radius: 18px;
     background: #fff;
     color: #111827;
+}
+
+.fi-logo img {
+    width: auto;
+    max-width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.fi-logo {
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 800;
     box-shadow: 0 20px 50px rgb(3 10 34 / 18%);
 }
 
@@ -100,6 +113,69 @@
 .masif-register-footer a {
     font-weight: 600;
     text-decoration: underline;
+}
+
+.fi-logo {
+    gap: 10px;
+}
+
+.fi-logo img {
+    width: 44px;
+    height: 44px;
+    max-width: 44px;
+    object-fit: contain;
+}
+
+.fi-logo span,
+.fi-logo {
+    color: #0391dd;
+}
+
+.masif-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.masif-brand img {
+    width: 64px;
+    height: 64px;
+    max-width: none;
+    object-fit: contain;
+}
+
+.masif-brand span {
+    color: #0391dd;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.5px;
+}
+
+.fi-topbar-start,
+.fi-topbar-start .fi-logo,
+.fi-topbar-start .masif-brand,
+.fi-sidebar-header,
+.fi-sidebar-header-logo-ctn,
+.fi-sidebar-header .fi-logo,
+.fi-sidebar-header .masif-brand {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+.fi-topbar-start .masif-brand {
+    gap: 8px;
+}
+
+.fi-topbar-start .masif-brand img {
+    width: 44px;
+    height: 44px;
+}
+
+.fi-topbar-start .masif-brand span {
+    font-size: 20px;
 }
 
 @media (max-width: 640px) {

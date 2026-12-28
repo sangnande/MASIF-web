@@ -19,6 +19,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class LoginPanelProvider extends PanelProvider
@@ -32,6 +33,13 @@ class LoginPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/login/theme.css')
             ->defaultThemeMode(ThemeMode::Light)
             ->brandName('MASIF')
+            ->brandLogo(fn (): HtmlString => new HtmlString(
+                '<div class="masif-brand">'.
+                '<img src="'.e(asset('assets/logo-masif-dashboard.png').'?v=20261227b').'" alt="Logo MASIF">'.
+                '<span>MASIF</span>'.
+                '</div>'
+            ))
+            ->brandLogoHeight('64px')
             ->font('Inter')
             ->colors([
                 'primary' => Color::Amber,
