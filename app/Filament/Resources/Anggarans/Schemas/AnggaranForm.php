@@ -29,6 +29,15 @@ class AnggaranForm
                     ->minValue(0.01)
                     ->required(),
 
+                TextInput::make('tahun_anggaran')
+                    ->label('Tahun Anggaran')
+                    ->numeric()
+                    ->integer()
+                    ->minValue(2000)
+                    ->maxValue(2100)
+                    ->default(now()->year)
+                    ->required(),
+
                 Textarea::make('keterangan')
                     ->label('Keterangan')
                     ->rows(3)

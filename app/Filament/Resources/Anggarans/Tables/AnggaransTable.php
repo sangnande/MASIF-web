@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Anggarans\Tables;
 
 use App\Contracts\AuditLogWriter;
 use App\Models\Anggaran;
+use App\Services\AnggaranService;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
@@ -36,6 +37,10 @@ class AnggaransTable
                     )
                     ->sortable(),
 
+                TextColumn::make('tahun_anggaran')
+                    ->label('Tahun Anggaran')
+                    ->sortable(),
+
                 TextColumn::make('keterangan')
                     ->label('Keterangan')
                     ->placeholder('-')
@@ -51,6 +56,24 @@ class AnggaransTable
                     ->sortable(),
             ])
             ->filters([
+                SelectFilter::make('status_tampilan')
+                    ->label('Status Tampilan')
+                    ->options([
+                        'aktif' => 'Aktif',
+                        'dibatalkan' => 'Dibatalkan',
+                        'semua' => 'Semua',
+                    ])
+                    ->default('aktif')
+                    ->modifyQueryUsing(function ($query, array $data): void {
+                        $status = $data['value'] ?? null;
+
+                        match ($status) {
+                            'dibatalkan' => $query->where('status', 'dibatalkan'),
+                            'semua' => $query,
+                            default => $query->where('status', 'aktif'),
+                        };
+                    }),
+
                 SelectFilter::make('sumber_dana')
                     ->label('Sumber Dana')
                     ->options([
@@ -59,6 +82,31 @@ class AnggaransTable
                     ]),
             ])
             ->recordActions([
+                Action::make('delete')
+                    ->label('Hapus')
+                    ->color('danger')
+                    ->icon('heroicon-o-trash')
+                    ->visible(fn (Anggaran $record): bool =>
+                        $record->status === 'aktif'
+                        && ! $record->transaksiKeuangans()->exists()
+                        && (auth()->user()?->can('delete', $record) ?? false)
+                    )
+                    ->form([
+                        Textarea::make('alasan_penghapusan')
+                            ->label('Alasan Penghapusan')
+                            ->required()
+                            ->minLength(10)
+                            ->maxLength(2000),
+                    ])
+                    ->requiresConfirmation()
+                    ->action(function (Anggaran $record, array $data): void {
+                        abort_unless(
+                            auth()->user()?->can('delete', $record),
+                            403
+                        );
+                        app(AnggaranService::class)->delete($record, $data);
+                    }),
+
                 EditAction::make()
     ->visible(fn (Anggaran $record): bool =>
         $record->status === 'aktif'
@@ -103,6 +151,8 @@ class AnggaransTable
                                 'status' => $anggaran->status,
                                 'sumber_dana' => $anggaran->sumber_dana,
                                 'jumlah_anggaran' => $anggaran->jumlah_anggaran,
+                                'tahun_anggaran' => $anggaran->tahun_anggaran,
+                                'keterangan' => $anggaran->keterangan,
                             ];
 
                             $anggaran->update([

@@ -7,19 +7,32 @@ use App\Models\TransaksiKeuangan;
 
 class AnggaranSummary
 {
-    public function calculate(): array
+    public function calculate(?int $tahunAnggaran = null): array
     {
+        $anggaranQuery = Anggaran::query()
+            ->where('status', 'aktif');
+
+        if ($tahunAnggaran !== null) {
+            $anggaranQuery->where('tahun_anggaran', $tahunAnggaran);
+        }
+
         $totalAwal = (int) round(
-            (float) Anggaran::query()->sum('jumlah_anggaran') * 100
+            (float) (clone $anggaranQuery)->sum('jumlah_anggaran') * 100
         );
 
-        $realisasi = (int) round(
-            (float) TransaksiKeuangan::query()
-                ->where('status', 'valid')
-                ->where('jenis_transaksi', 'pengeluaran')
-                ->whereNotNull('anggaran_id')
-                ->sum('jumlah') * 100
-        );
+        $transaksiQuery = TransaksiKeuangan::query()
+            ->where('status', 'valid')
+            ->where('jenis_transaksi', 'pengeluaran')
+            ->whereNotNull('anggaran_id')
+            ->whereHas('anggaran', function ($query) use ($tahunAnggaran): void {
+                $query->where('status', 'aktif');
+
+                if ($tahunAnggaran !== null) {
+                    $query->where('tahun_anggaran', $tahunAnggaran);
+                }
+            });
+
+        $realisasi = (int) round((float) $transaksiQuery->sum('jumlah') * 100);
 
         $sisa = $totalAwal - $realisasi;
 

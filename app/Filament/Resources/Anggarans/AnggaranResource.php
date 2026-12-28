@@ -72,7 +72,9 @@ class AnggaranResource extends Resource
 
     public static function canDelete(Model $record): bool
     {
-        return false;
+        return $record->status === 'aktif'
+            && ! $record->transaksiKeuangans()->exists()
+            && (Auth::user()?->canManageAnggaran() ?? false);
     }
 
     public static function canDeleteAny(): bool

@@ -23,6 +23,7 @@ class CreateAnggaran extends CreateRecord
                 'after' => [
                     'sumber_dana' => $anggaran->sumber_dana,
                     'jumlah_anggaran' => $anggaran->jumlah_anggaran,
+                    'tahun_anggaran' => $anggaran->tahun_anggaran,
                     'keterangan' => $anggaran->keterangan,
                 ],
             ]);

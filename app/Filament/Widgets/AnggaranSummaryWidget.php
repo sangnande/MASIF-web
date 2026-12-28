@@ -12,9 +12,15 @@ class AnggaranSummaryWidget extends StatsOverviewWidget
 
     protected ?string $pollingInterval = '30s';
 
+    public ?string $tahunAnggaran = null;
+
     protected function getStats(): array
     {
-        $summary = app(AnggaranSummary::class)->calculate();
+        $summary = app(AnggaranSummary::class)->calculate(
+            $this->tahunAnggaran === null || $this->tahunAnggaran === ''
+                ? null
+                : (int) $this->tahunAnggaran
+        );
 
         $rupiah = fn (float $value): string => 'Rp '.number_format(
             $value,

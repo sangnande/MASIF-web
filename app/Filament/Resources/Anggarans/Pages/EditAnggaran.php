@@ -19,6 +19,7 @@ class EditAnggaran extends EditRecord
             ->only([
                 'sumber_dana',
                 'jumlah_anggaran',
+                'tahun_anggaran',
                 'keterangan',
             ]);
     }
@@ -32,6 +33,7 @@ class EditAnggaran extends EditRecord
         $after = $anggaran->only([
             'sumber_dana',
             'jumlah_anggaran',
+            'tahun_anggaran',
             'keterangan',
         ]);
 
