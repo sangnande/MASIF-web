@@ -254,6 +254,39 @@
     color: #0878e8 !important;
 }
 
+.fi-global-search-results-ctn {
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(3, 145, 221, .28),
+            transparent 55%
+        ),
+        linear-gradient(135deg, #08112a 0%, #10285a 60%, #0b4a8c 100%) !important;
+    border: 1px solid rgba(255, 255, 255, .14) !important;
+    box-shadow: 0 16px 40px rgba(8, 17, 42, .35) !important;
+}
+
+.fi-global-search-results-ctn *,
+.fi-global-search-result-heading,
+.fi-global-search-result-detail-label,
+.fi-global-search-result-detail-value,
+.fi-global-search-result-group-header,
+.fi-global-search-no-results-message {
+    color: #ffffff !important;
+}
+
+.fi-global-search-result-link:hover,
+.fi-global-search-result-link:focus-visible {
+    background: rgba(3, 145, 221, .22) !important;
+}
+
+.fi-global-search-result-link:hover .fi-global-search-result-heading,
+.fi-global-search-result-link:focus-visible .fi-global-search-result-heading,
+.fi-global-search-result-link:hover .fi-global-search-result-detail,
+.fi-global-search-result-link:focus-visible .fi-global-search-result-detail {
+    color: #7cc8ff !important;
+}
+
 .fi-topbar .fi-icon {
     color: #ffffff !important;
 }

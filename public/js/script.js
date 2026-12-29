@@ -534,9 +534,15 @@ if (contactForm) {
       return;
     }
 
-    alert("Terima kasih, " + nama + "! Formulir berhasil divalidasi.");
+    const subject = encodeURIComponent("Pesan Kontak MASIF dari " + nama);
+    const body = encodeURIComponent(
+      "Nama: " + nama + "\n" +
+      "Email: " + email + "\n\n" +
+      "Pesan:\n" + pesan
+    );
 
-    contactForm.reset();
+    window.location.href =
+      "mailto:masif.unipma@gmail.com?subject=" + subject + "&body=" + body;
   });
 }
 

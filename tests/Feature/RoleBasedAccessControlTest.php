@@ -5,6 +5,15 @@ namespace Tests\Feature;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\Periode;
+use App\Filament\Pages\RoleDashboard;
+use App\Filament\Widgets\AnggotaStatsWidget;
+use App\Filament\Widgets\PikStatsWidget;
+use App\Filament\Widgets\PembinaStatsWidget;
+use App\Filament\Widgets\PengkaderanStatsWidget;
+use App\Filament\Widgets\SuperAdminStatsWidget;
+use App\Filament\Widgets\KeuanganStatsWidget;
+use App\Filament\Widgets\SekretarisStats;
+use App\Filament\Widgets\ProgramKerjaTerdekat;
 use App\Services\RoleAssignmentService;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RolePermissionSeeder;
@@ -112,6 +121,37 @@ class RoleBasedAccessControlTest extends TestCase
         $this->assertSame(
             $periode->nama_periode,
             $assignment->periode->nama_periode,
+        );
+    }
+
+    public function test_role_dashboard_uses_role_specific_widgets(): void
+    {
+        $cases = [
+            ['Anggota', AnggotaStatsWidget::class],
+            ['Pembina', PembinaStatsWidget::class],
+            ['Admin PIK', PikStatsWidget::class],
+            ['Admin Sekretaris', SekretarisStats::class],
+            ['Admin Keuangan', KeuanganStatsWidget::class],
+            ['Admin Pengkaderan', PengkaderanStatsWidget::class],
+            ['Super Admin', SuperAdminStatsWidget::class],
+        ];
+
+        foreach ($cases as [$roleName, $widgetClass]) {
+            $user = $this->withRole(
+                $roleName === 'Pembina' ? 'Pembina' : 'Anggota',
+                ...($roleName === 'Anggota' || $roleName === 'Pembina' ? [] : [$roleName])
+            );
+            $this->actingAs($user);
+            $widgets = app(RoleDashboard::class)->getWidgets();
+
+            $this->assertContains($widgetClass, $widgets);
+        }
+
+        $secretary = $this->withRole('Anggota', 'Admin Sekretaris');
+        $this->actingAs($secretary);
+        $this->assertContains(
+            ProgramKerjaTerdekat::class,
+            app(RoleDashboard::class)->getWidgets(),
         );
     }
 
