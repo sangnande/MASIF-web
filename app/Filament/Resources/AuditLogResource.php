@@ -4,10 +4,12 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\AuditLogResource\Pages\ListAuditLogs;
 use App\Models\AuditLog;
+use App\Support\AuditLogPresenter;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class AuditLogResource extends Resource
@@ -29,6 +31,8 @@ class AuditLogResource extends Resource
 
     public static function table(Table $table): Table
     {
+        $presenter = app(AuditLogPresenter::class);
+
         return $table->columns([
             TextColumn::make('created_at')
                 ->label('Waktu')
@@ -42,46 +46,58 @@ class AuditLogResource extends Resource
 
             TextColumn::make('action')
                 ->label('Aktivitas')
+                ->formatStateUsing(fn (?string $state): string =>
+                    $presenter->activityLabel($state)
+                )
                 ->searchable(),
 
             TextColumn::make('entity_type')
                 ->label('Objek')
                 ->formatStateUsing(
                     fn (?string $state): string => $state
-                        ? class_basename($state)
+                        ? $presenter->entityLabel($state)
                         : '-'
                 ),
 
             TextColumn::make('entity_id')
                 ->label('ID Objek'),
 
-            TextColumn::make('before')
+            TextColumn::make('before_display')
                 ->label('Data Sebelum')
-                ->formatStateUsing(
-                    fn ($state): string => $state
-                        ? json_encode($state, JSON_UNESCAPED_UNICODE)
-                        : '-'
-                )
                 ->wrap(),
 
-            TextColumn::make('after')
+            TextColumn::make('after_display')
                 ->label('Data Sesudah')
-                ->formatStateUsing(
-                    fn ($state): string => $state
-                        ? json_encode($state, JSON_UNESCAPED_UNICODE)
-                        : '-'
-                )
                 ->wrap(),
 
-            TextColumn::make('context')
+            TextColumn::make('context_display')
                 ->label('Informasi Tambahan')
-                ->formatStateUsing(
-                    fn ($state): string => $state
-                        ? json_encode($state, JSON_UNESCAPED_UNICODE)
-                        : '-'
-                )
                 ->wrap(),
         ]);
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+
+        $user = auth()->user();
+
+        // Super Admin dapat melihat seluruh Audit Log.
+        if ($user?->isSuperAdmin()) {
+            return $query;
+        }
+
+        // Admin Keuangan hanya dapat melihat aktivitas keuangan.
+        if ($user?->hasRole('Admin Keuangan')) {
+            return $query->where(function (Builder $query) {
+                $query->where('action', 'like', 'anggaran.%')
+                    ->orWhere('action', 'like', 'transaksi.%')
+                    ->orWhere('action', 'like', 'iuran.%');
+            });
+        }
+
+        // Role lain tidak mendapatkan data Audit Log.
+        return $query->whereRaw('1 = 0');
     }
 
     public static function getPages(): array
@@ -93,7 +109,13 @@ class AuditLogResource extends Resource
 
     public static function canViewAny(): bool
     {
-        return auth()->user()?->hasPermission('auditlog.view') ?? false;
+        $user = auth()->user();
+
+        return $user !== null
+            && (
+                $user->isSuperAdmin()
+                || $user->hasRole('Admin Keuangan')
+            );
     }
 
     public static function canCreate(): bool

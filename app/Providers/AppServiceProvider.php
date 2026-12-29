@@ -10,6 +10,7 @@ use App\Policies\AbsensiPolicy;
 use App\Policies\AnggaranPolicy;
 use App\Policies\AnggotaPolicy;
 use App\Policies\AturanPoinPolicy;
+use App\Policies\IuranKasPolicy;
 use App\Policies\AuditLogPolicy;
 use App\Policies\BeritaPolicy;
 use App\Policies\DivisiPolicy;
@@ -52,13 +53,19 @@ class AppServiceProvider extends ServiceProvider
             'prestasi.manage', 'sertifikat.manage', 'sertifikat.open', 'profil.manage',
             'rekrutmen.manage', 'sesi_absensi.manage', 'absensi.manage', 'absensi.view_all',
             'absensi.view_own', 'aturan_poin.manage', 'poin.manage', 'poin.view_all',
-            'poin.view_own', 'keuangan.view', 'anggaran.manage', 'transaksi.manage',
-            'transaksi.cancel', 'auditlog.view',
+            'poin.view_own', 'keuangan.view', 'transaksi.manage', 'transaksi.cancel',
+            'auditlog.view',
         ] as $permission) {
             Gate::define($permission, fn (User $user): bool => $user->hasPermission($permission));
         }
 
-        // TODO-VALIDASI: Super Admin tidak mendapat bypass global; permission harus tetap eksplisit.
+        Gate::define('anggaran.view', fn (User $user): bool => $user->canViewAnggaran());
+        Gate::define('anggaran.manage', fn (User $user): bool => $user->canManageAnggaran());
+        Gate::define('anggaran.delete', fn (User $user): bool => $user->canManageAnggaran());
+        Gate::define('anggaran.cancel', fn (User $user): bool => $user->canManageAnggaran());
+        Gate::define('iuran.view', fn (User $user): bool => $user->canViewIuranKas());
+        Gate::define('iuran.manage', fn (User $user): bool => $user->canManageIuranKas());
+
         foreach ([
             'App\Models\Anggota' => AnggotaPolicy::class,
             'App\Models\Periode' => PeriodePolicy::class,
@@ -77,6 +84,7 @@ class AppServiceProvider extends ServiceProvider
             'App\Models\Poin' => PoinPolicy::class,
             'App\Models\AturanPoin' => AturanPoinPolicy::class,
             'App\Models\Anggaran' => AnggaranPolicy::class,
+            'App\Models\IuranKas' => IuranKasPolicy::class,
             'App\Models\TransaksiKeuangan' => TransaksiKeuanganPolicy::class,
             User::class => UserPolicy::class,
             UserRole::class => UserRolePolicy::class,

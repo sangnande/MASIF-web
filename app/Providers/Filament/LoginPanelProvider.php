@@ -41,8 +41,21 @@ class LoginPanelProvider extends PanelProvider
             ))
             ->brandLogoHeight('64px')
             ->font('Inter')
+            
             ->colors([
-                'primary' => Color::Amber,
+             'primary' => [
+                50 => '#eaf5ff',
+                100 => '#d5eaff',
+                200 => '#add8ff',
+                300 => '#75bdff',
+                400 => '#369bfa',
+                500 => '#0878e8',
+                600 => '#005fc7',
+                700 => '#064da1',
+                800 => '#0b4082',
+                900 => '#102f5e',
+                950 => '#091a3a',
+              ],
             ])
             ->login()
             ->registration(Register::class)
