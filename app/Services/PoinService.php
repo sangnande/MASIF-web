@@ -35,10 +35,18 @@ class PoinService
                 );
 
                 if ($hadir) {
+                    $keterangan = $aturan->keterangan ?: "Kehadiran: {$sesi->nama_sesi}";
+
                     Poin::firstOrCreate(
                         ['id_absensi' => $absensi->id_absensi, 'id_aturan_poin' => $aturan->id_aturan_poin],
-                        ['id_anggota' => $anggota->id_anggota, 'id_sesi' => $sesi->id_sesi, 'id_user_pencatat' => $idUser,
-                         'tanggal' => $sesi->tanggal, 'jumlah_poin' => $aturan->nilai_poin]
+                        [
+                            'id_anggota' => $anggota->id_anggota,
+                            'id_sesi' => $sesi->id_sesi,
+                            'id_user_pencatat' => $idUser,
+                            'tanggal' => $sesi->tanggal,
+                            'jumlah_poin' => $aturan->nilai_poin,
+                            'keterangan' => $keterangan,
+                        ]
                     );
                 }
             }
@@ -125,6 +133,28 @@ class PoinService
                 AturanPoin::where('id_periode', $idPeriode)->select('id_aturan_poin')
             ))], 'jumlah_poin')
             ->orderByDesc('total_poin')
+            ->orderBy('nama')
+            ->get();
+    }
+
+    /** Rekap jumlah hadir & tidak hadir per anggota (opsional per periode via rentang tanggal) */
+    public function rekapKehadiran(?int $idPeriode = null): Collection
+    {
+        $periode = $idPeriode ? Periode::findOrFail($idPeriode) : null;
+
+        return Anggota::query()
+            ->withCount([
+                'absensis as total_hadir' => fn ($q) => $q
+                    ->where('status_kehadiran', 'hadir')
+                    ->when($periode, fn ($sub) => $sub->whereHas('sesi', fn ($s) => $s
+                        ->whereDate('tanggal', '>=', $periode->tanggal_mulai)
+                        ->whereDate('tanggal', '<=', $periode->tanggal_selesai))),
+                'absensis as total_tidak_hadir' => fn ($q) => $q
+                    ->where('status_kehadiran', 'tidak_hadir')
+                    ->when($periode, fn ($sub) => $sub->whereHas('sesi', fn ($s) => $s
+                        ->whereDate('tanggal', '>=', $periode->tanggal_mulai)
+                        ->whereDate('tanggal', '<=', $periode->tanggal_selesai))),
+            ])
             ->orderBy('nama')
             ->get();
     }
