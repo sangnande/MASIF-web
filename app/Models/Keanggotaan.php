@@ -7,6 +7,7 @@ use Illuminate\Validation\ValidationException;
 
 class Keanggotaan extends Model
 {
+        use \App\Models\Concerns\DicatatAudit;
     protected $primaryKey = 'id_keanggotaan';
     protected $fillable = ['id_anggota', 'id_periode', 'id_divisi', 'id_jabatan', 'tanggal_mulai', 'tanggal_selesai', 'status'];
     protected $casts = ['tanggal_mulai' => 'date', 'tanggal_selesai' => 'date'];
