@@ -1148,6 +1148,27 @@ footer{background:#070e22;color:#fff;padding:64px 8% 22px;padding:64px max(24px,
     color: #475569;
 }
 
+#validasi-sertifikat .certificate-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#validasi-sertifikat .certificate-table th,
+#validasi-sertifikat .certificate-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e1eaf5;
+}
+
+#validasi-sertifikat .certificate-table th {
+    color: #14549a;
+}
+
+#validasi-sertifikat .certificate-open-link {
+    padding: 9px 14px;
+    font-size: 12px;
+}
+
 #validasi-sertifikat .certificate-status {
     display: inline-block;
     padding: 7px 13px;

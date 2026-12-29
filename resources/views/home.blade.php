@@ -277,19 +277,6 @@
     </div>
 </section>
 
-<section class="section alt" id="rekrutmen">
-    <div class="section-heading reveal">
-        <span class="section-tag">INFORMASI ORGANISASI</span>
-        <h2>Informasi <span>Rekrutmen</span></h2>
-        <p>Informasi pendaftaran dan jadwal rekrutmen anggota MASIF.</p>
-    </div>
-    <div class="content-slot" id="rekrutmenInfo"
-         data-empty-icon="fa-users"
-         data-empty-title="Informasi Rekrutmen"
-         data-empty-text="Informasi rekrutmen belum tersedia.">
-    </div>
-</section>
-
 <!-- VALIDASI SERTIFIKAT -->
 <!-- SERTIFIKAT KEGIATAN -->
     <section class="section alt" id="validasi-sertifikat">
@@ -298,8 +285,7 @@
         <h2>Sertifikat <span>Kegiatan</span></h2>
         <p>
             Temukan sertifikat dari berbagai kegiatan yang diselenggarakan
-            oleh HMPS MASIF. Cari sertifikat berdasarkan nama peserta,
-            nama kegiatan, atau nomor sertifikat.
+            oleh HMPS MASIF. Cari berdasarkan nama proker atau kegiatan.
         </p>
     </div>
 
@@ -312,29 +298,16 @@
         <div class="certificate-content">
 
 <div class="certificate-search-area">
-
-    <label class="certificate-label">Cari berdasarkan</label>
-
-    <div class="certificate-categories">
-        <button type="button" class="certificate-category active" data-type="nama">
-            Nama Peserta
-        </button>
-        <button type="button" class="certificate-category" data-type="kegiatan">
-            Nama Kegiatan
-        </button>
-        <button type="button" class="certificate-category" data-type="nomor">
-            Nomor Sertifikat
-        </button>
-    </div>
-
-    <form id="certificateForm" class="certificate-search">
+    <form id="certificateForm" class="certificate-search" action="{{ route('sertifikats.search') }}" method="get">
         <div class="certificate-input-wrap">
             <i class="fas fa-search"></i>
             <input
                 type="text"
                 id="certificateKeyword"
-                placeholder="Masukkan nama peserta..."
-                minlength="5"
+                name="q"
+                placeholder="Cari nama proker / kegiatan..."
+                minlength="3"
+                maxlength="255"
                 required
             >
         </div>
@@ -346,10 +319,10 @@
     </form>
 
     <p class="certificate-hint">
-        Contoh: Ananda Putri Hapsari atau MASIF-2026-001
+        Masukkan minimal 3 huruf nama proker atau kegiatan.
     </p>
 
-    <div id="certificateResult"></div>
+    <div id="certificateResult" aria-live="polite"></div>
     </div>
     </div>
 </section>

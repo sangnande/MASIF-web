@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Contracts\AuditLogWriter;
 use App\Models\Role;
+use App\Models\Periode;
 use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Database\Eloquent\Collection;
@@ -20,6 +21,8 @@ class RoleAssignmentService
         $cacheOwner = $user;
 
         return DB::transaction(function () use ($user, $cacheOwner, $role, $periodId, $startDate): UserRole {
+            $this->validatePeriod($periodId);
+
             $user = User::query()->lockForUpdate()->findOrFail($user->getKey());
             $basicRoleCount = UserRole::query()
                 ->where('id_user', $user->getKey())
@@ -81,6 +84,8 @@ class RoleAssignmentService
         $cacheOwner = $user;
 
         return DB::transaction(function () use ($user, $cacheOwner, $role, $periodId, $startDate): UserRole {
+            $this->validatePeriod($periodId);
+
             $user = User::query()->lockForUpdate()->findOrFail($user->getKey());
             if ($role->jenis_role === 'admin' && UserRole::query()->where('id_user', $user->getKey())->active()->whereHas('role', fn ($query) => $query->where('jenis_role', 'dasar'))->count() !== 1) {
                 throw ValidationException::withMessages([
@@ -166,5 +171,18 @@ class RoleAssignmentService
         Validator::make(['tanggal_mulai' => $date], $rules)->validate();
 
         return $date;
+    }
+
+    private function validatePeriod(?int $periodId): void
+    {
+        if ($periodId === null) {
+            return;
+        }
+
+        if (! Periode::query()->whereKey($periodId)->exists()) {
+            throw ValidationException::withMessages([
+                'id_periode' => 'Periode yang dipilih tidak ditemukan.',
+            ]);
+        }
     }
 }

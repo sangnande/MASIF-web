@@ -4,13 +4,13 @@ namespace App\Filament\Resources\UserResource\RelationManagers;
 
 use App\Filament\Resources\UserResource\Pages\EditUser;
 use App\Models\Role;
+use App\Models\Periode;
 use App\Models\User;
 use App\Models\UserRole;
 use App\Services\RoleAssignmentService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
@@ -37,6 +37,9 @@ class UserRolesRelationManager extends RelationManager
                 TextColumn::make('status')->label('Status')->badge(),
                 TextColumn::make('tanggal_mulai')->label('Mulai')->date(),
                 TextColumn::make('tanggal_berakhir')->label('Berakhir')->date(),
+                TextColumn::make('periode.nama_periode')
+                    ->label('Periode')
+                    ->placeholder('Global'),
             ])
             ->headerActions([
                 Action::make('assignRole')
@@ -44,7 +47,14 @@ class UserRolesRelationManager extends RelationManager
                     ->visible(fn (): bool => auth()->user()?->hasPermission('role.assign') ?? false)
                     ->form([
                         Select::make('id_role')->label('Role')->options(Role::query()->orderBy('nama_role')->pluck('nama_role', 'id_role'))->required(),
-                        TextInput::make('id_periode')->label('ID periode')->numeric()->nullable(),
+                        Select::make('id_periode')
+                            ->label('Periode')
+                            ->options(Periode::query()
+                                ->orderByDesc('tanggal_mulai')
+                                ->pluck('nama_periode', 'id_periode'))
+                            ->searchable()
+                            ->nullable()
+                            ->helperText('Kosongkan jika role bersifat global.'),
                         DatePicker::make('tanggal_mulai')->label('Tanggal mulai')->default(today())->required(),
                     ])
                     ->action(function (array $data): void {
@@ -60,7 +70,14 @@ class UserRolesRelationManager extends RelationManager
                     ->visible(fn (): bool => auth()->user()?->hasPermission('role.assign') ?? false)
                     ->form([
                         Select::make('id_role')->label('Role pengganti')->options(Role::query()->orderBy('nama_role')->pluck('nama_role', 'id_role'))->required(),
-                        TextInput::make('id_periode')->label('ID periode')->numeric()->nullable(),
+                        Select::make('id_periode')
+                            ->label('Periode')
+                            ->options(Periode::query()
+                                ->orderByDesc('tanggal_mulai')
+                                ->pluck('nama_periode', 'id_periode'))
+                            ->searchable()
+                            ->nullable()
+                            ->helperText('Kosongkan jika role bersifat global.'),
                         DatePicker::make('tanggal_mulai')->label('Tanggal mulai')->default(today())->required(),
                     ])
                     ->action(function (array $data): void {

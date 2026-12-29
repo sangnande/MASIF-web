@@ -56,4 +56,9 @@ class UserRole extends Pivot
     {
         return $this->belongsTo(Role::class, 'id_role', 'id_role');
     }
+
+    public function periode(): BelongsTo
+    {
+        return $this->belongsTo(Periode::class, 'id_periode', 'id_periode');
+    }
 }

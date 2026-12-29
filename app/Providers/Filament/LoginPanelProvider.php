@@ -35,7 +35,7 @@ class LoginPanelProvider extends PanelProvider
             ->brandName('MASIF')
             ->brandLogo(fn (): HtmlString => new HtmlString(
                 '<div class="masif-brand">'.
-                '<img src="'.e(asset('assets/logo-masif-dashboard.png').'?v=20261227b').'" alt="Logo MASIF">'.
+                '<img src="'.e(asset('assets/logo-masif-login.png').'?v=20261229').'" alt="Logo MASIF">'.
                 '<span>MASIF</span>'.
                 '</div>'
             ))
@@ -44,17 +44,17 @@ class LoginPanelProvider extends PanelProvider
             
             ->colors([
              'primary' => [
-                50 => '#eaf5ff',
-                100 => '#d5eaff',
-                200 => '#add8ff',
-                300 => '#75bdff',
-                400 => '#369bfa',
-                500 => '#0878e8',
-                600 => '#005fc7',
-                700 => '#064da1',
-                800 => '#0b4082',
+                50 => '#eef9ff',
+                100 => '#d9f1ff',
+                200 => '#b6e3ff',
+                300 => '#7cc8ff',
+                400 => '#3db4ff',
+                500 => '#0391dd',
+                600 => '#0878e8',
+                700 => '#005fc7',
+                800 => '#064da1',
                 900 => '#102f5e',
-                950 => '#091a3a',
+                950 => '#08112a',
               ],
             ])
             ->login()

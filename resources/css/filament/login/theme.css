@@ -9,14 +9,25 @@
     --primary-200: #c7d2fe;
     --primary-300: #a5b4fc;
     --primary-400: #818cf8;
-    --primary-500: #6366f1;
-    --primary-600: #172554;
-    --primary-700: #14204a;
-    --primary-800: #111c40;
-    --primary-900: #0e1736;
-    --primary-950: #0a1028;
+    --primary-500: #0391dd;
+    --primary-600: #0878e8;
+    --primary-700: #005fc7;
+    --primary-800: #064da1;
+    --primary-900: #102f5e;
+    --primary-950: #08112a;
     min-height: 100vh;
-    background: #172554;
+    background:
+        radial-gradient(
+            600px 400px at 85% 25%,
+            rgba(3, 145, 221, .35),
+            transparent 70%
+        ),
+        radial-gradient(
+            500px 360px at 5% 90%,
+            rgba(124, 200, 255, .18),
+            transparent 70%
+        ),
+        linear-gradient(135deg, #08112a 0%, #10285a 60%, #0b4a8c 100%);
 }
 
 .fi-simple-main-ctn {
@@ -87,12 +98,12 @@
 }
 
 .fi-simple-page-content .fi-btn.fi-color-primary {
-    --bg: #172554;
-    --dark-bg: #172554;
+    --bg: #0391dd;
+    --dark-bg: #0391dd;
     --text: #fff;
     --dark-text: #fff;
-    --hover-bg: #14204a;
-    --dark-hover-bg: #14204a;
+    --hover-bg: #0878e8;
+    --dark-hover-bg: #0878e8;
 }
 
 .masif-registration-notice {
@@ -117,6 +128,8 @@
 
 .fi-logo {
     gap: 10px;
+    background: transparent !important;
+    box-shadow: none !important;
 }
 
 .fi-logo img {
@@ -124,17 +137,20 @@
     height: 44px;
     max-width: 44px;
     object-fit: contain;
+    background: transparent !important;
 }
 
 .fi-logo span,
 .fi-logo {
-    color: #0391dd;
+    color: #7cc8ff;
 }
 
 .masif-brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    background: transparent !important;
+    box-shadow: none !important;
     white-space: nowrap;
 }
 
@@ -143,10 +159,11 @@
     height: 64px;
     max-width: none;
     object-fit: contain;
+    background: transparent !important;
 }
 
 .masif-brand span {
-    color: #0391dd;
+    color: #7cc8ff;
     font-size: 24px;
     font-weight: 800;
     line-height: 1;
@@ -182,4 +199,226 @@
     .fi-simple-page-content {
         padding: 24px 20px;
     }
+}
+
+
+/* =========================================
+   MASIF - FILAMENT TOPBAR & SIDEBAR THEME
+   Mengikuti warna frontend MASIF
+========================================= */
+
+/* TOPBAR */
+.fi-topbar {
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(3, 145, 221, 0.25),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #08112a 0%,
+            #10285a 60%,
+            #0b4a8c 100%
+        ) !important;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 4px 20px rgba(11, 21, 48, 0.15);
+}
+
+/* TOPBAR TEXT & ICON */
+.fi-topbar,
+.fi-topbar * {
+    color: #ffffff;
+}
+
+.fi-topbar .fi-global-search-field,
+.fi-topbar .fi-global-search-field * {
+    color: #102f5e;
+}
+
+.fi-topbar .fi-global-search-field .fi-input-wrp {
+    background: #ffffff !important;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .25) !important;
+}
+
+.fi-topbar .fi-global-search-field .fi-input {
+    color: #102f5e !important;
+}
+
+.fi-topbar .fi-global-search-field .fi-input::placeholder {
+    color: #64748b !important;
+}
+
+.fi-topbar .fi-global-search-field .fi-icon {
+    color: #0878e8 !important;
+}
+
+.fi-topbar .fi-icon {
+    color: #ffffff !important;
+}
+
+.fi-topbar button:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* TOPBAR LOGO */
+.fi-topbar .masif-brand span {
+    color: #ffffff !important;
+}
+
+/* SIDEBAR */
+.fi-sidebar {
+    background:
+        radial-gradient(
+            circle at 80% 10%,
+            rgba(3, 145, 221, 0.20),
+            transparent 45%
+        ),
+        linear-gradient(
+            180deg,
+            #08112a 0%,
+            #10285a 60%,
+            #0b4a8c 100%
+        ) !important;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* SIDEBAR HEADER */
+.fi-sidebar-header {
+    background: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.fi-sidebar-header .masif-brand span {
+    color: #ffffff !important;
+}
+
+/* SIDEBAR NAVIGATION TEXT */
+.fi-sidebar .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-group-label {
+    color: #ffffff !important;
+}
+
+/* SIDEBAR ICON */
+.fi-sidebar .fi-sidebar-item-icon {
+    color: #c6d4ea !important;
+}
+
+/* ACTIVE MENU */
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+.fi-sidebar .fi-sidebar-item.fi-sidebar-item-has-active-child-items > .fi-sidebar-item-btn {
+    background: rgba(3, 145, 221, 0.25) !important;
+    border-radius: 10px;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar .fi-sidebar-item.fi-sidebar-item-has-active-child-items > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item.fi-sidebar-item-has-active-child-items > .fi-sidebar-item-btn > .fi-icon {
+    color: #7cc8ff !important;
+}
+
+/* MENU HOVER */
+.fi-sidebar .fi-sidebar-item:hover > .fi-sidebar-item-btn,
+.fi-sidebar .fi-sidebar-item-btn:hover {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border-radius: 10px;
+}
+
+.fi-sidebar .fi-sidebar-item:hover > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item:hover > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar .fi-sidebar-item-btn:hover > .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item-btn:hover > .fi-icon {
+    color: #7cc8ff !important;
+}
+
+/* SIDEBAR GROUP */
+.fi-sidebar-group {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* SIDEBAR COLLAPSE BUTTON */
+.fi-sidebar button {
+    color: #ffffff;
+}
+
+.fi-sidebar button:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* USER MENU / DROPDOWN */
+.fi-dropdown-panel {
+    background: #ffffff !important;
+    color: #102f5e !important;
+    border: 1px solid rgba(3, 145, 221, 0.25);
+    border-radius: 12px;
+}
+
+.fi-dropdown-panel *,
+.fi-dropdown-list-item-label {
+    color: #102f5e !important;
+}
+
+.fi-dropdown-panel .fi-dropdown-header,
+.fi-dropdown-panel .fi-dropdown-list-item-label,
+.fi-dropdown-panel .fi-dropdown-list-item .fi-icon,
+.fi-dropdown-panel .fi-dropdown-list-item-image {
+    color: #102f5e !important;
+}
+
+.fi-dropdown-list-item:hover,
+.fi-dropdown-list-item.fi-selected {
+    background: #eaf5ff !important;
+}
+
+.fi-dropdown-list-item:hover .fi-dropdown-list-item-label,
+.fi-dropdown-list-item.fi-selected .fi-dropdown-list-item-label,
+.fi-dropdown-list-item:hover .fi-icon,
+.fi-dropdown-list-item.fi-selected .fi-icon {
+    color: #0878e8 !important;
+}
+
+.fi-topbar .fi-user-menu-trigger {
+    background: #ffffff !important;
+    color: #102f5e !important;
+    border-radius: 9999px;
+}
+
+.fi-topbar .fi-user-menu-trigger .fi-user-avatar {
+    background: #ffffff !important;
+    color: #102f5e !important;
+}
+
+.fi-topbar .fi-user-menu-trigger .fi-user-avatar *,
+.fi-topbar .fi-user-menu-trigger .fi-user-avatar-text {
+    color: #102f5e !important;
+}
+
+/* DASHBOARD / PANEL MAIN AREA */
+.fi-main-ctn {
+    background:
+        radial-gradient(
+            600px 400px at 85% 20%,
+            rgba(3, 145, 221, .28),
+            transparent 70%
+        ),
+        radial-gradient(
+            500px 360px at 8% 88%,
+            rgba(124, 200, 255, .16),
+            transparent 70%
+        ),
+        linear-gradient(135deg, #08112a 0%, #10285a 60%, #0b4a8c 100%) !important;
+    background-attachment: fixed;
+}
+
+.fi-main-ctn .fi-main,
+.fi-main-ctn .fi-page {
+    background: transparent !important;
+}
+
+.fi-main-ctn .fi-header-heading,
+.fi-main-ctn .fi-header-subheading {
+    color: #fff !important;
 }

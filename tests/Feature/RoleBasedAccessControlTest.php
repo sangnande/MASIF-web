@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Role;
 use App\Models\User;
+use App\Models\Periode;
 use App\Services\RoleAssignmentService;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RolePermissionSeeder;
@@ -76,6 +77,42 @@ class RoleBasedAccessControlTest extends TestCase
         }
 
         $this->assertSame(0, $user->userRoles()->count());
+    }
+
+    public function test_role_period_must_exist_and_valid_period_is_saved(): void
+    {
+        $user = $this->activeUser();
+        $service = app(RoleAssignmentService::class);
+
+        try {
+            $service->assign(
+                $user,
+                $this->role('Anggota'),
+                periodId: 999999,
+            );
+            $this->fail('An invalid period should be rejected.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('id_periode', $exception->errors());
+        }
+
+        $periode = Periode::query()->create([
+            'nama_periode' => '2026/2027',
+            'tanggal_mulai' => '2026-01-01',
+            'tanggal_selesai' => '2026-12-31',
+            'status' => 'aktif',
+        ]);
+
+        $assignment = $service->assign(
+            $user,
+            $this->role('Anggota'),
+            periodId: $periode->id_periode,
+        );
+
+        $this->assertSame($periode->id_periode, $assignment->id_periode);
+        $this->assertSame(
+            $periode->nama_periode,
+            $assignment->periode->nama_periode,
+        );
     }
 
     public function test_unverified_or_inactive_account_cannot_access_panel(): void
