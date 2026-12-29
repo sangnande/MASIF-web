@@ -14,4 +14,19 @@ class Poin extends Model
     {
         return $this->belongsTo(Anggota::class, 'id_anggota', 'id_anggota');
     }
+    
+    public function aturanPoin()
+    {
+        return $this->belongsTo(AturanPoin::class, 'id_aturan_poin', 'id_aturan_poin');
+    }
+
+    public function sesi()
+    {
+        return $this->belongsTo(SesiAbsensi::class, 'id_sesi', 'id_sesi');
+    }
+
+    public function absensi()
+    {
+        return $this->belongsTo(Absensi::class, 'id_absensi', 'id_absensi');
+    }
 }

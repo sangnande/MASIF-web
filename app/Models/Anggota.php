@@ -20,13 +20,32 @@ class Anggota extends Model
         });
 
         static::created(fn (Anggota $a) => app(AuditLogWriter::class)->record('anggota.created', [
-            'actor_user_id' => auth()->id(), 'entity_type' => Anggota::class, 'entity_id' => $a->id_anggota,
+            'actor_user_id' => auth()->id(),
+            'entity_type' => Anggota::class,
+            'entity_id' => $a->id_anggota,
         ]));
 
-        static::updated(fn (Anggota $a) => app(AuditLogWriter::class)->record('anggota.updated', [
-            'actor_user_id' => auth()->id(), 'entity_type' => Anggota::class, 'entity_id' => $a->id_anggota,
-            'kolom_diubah' => array_keys($a->getChanges()),
-        ]));
+        static::updated(function (Anggota $a) {
+            $changes = $a->getChanges();
+            unset($changes['updated_at']);
+            if ($changes === []) {
+                return;
+            }
+
+            $before = [];
+            foreach (array_keys($changes) as $field) {
+                $before[$field] = $a->getOriginal($field);
+            }
+
+            app(AuditLogWriter::class)->record('anggota.updated', [
+                'actor_user_id' => auth()->id(),
+                'entity_type' => Anggota::class,
+                'entity_id' => $a->id_anggota,
+                'kolom_diubah' => array_keys($changes),
+                'before' => $before,
+                'after' => $changes,
+            ]);
+        });
     }
 
     public function user()
@@ -37,6 +56,11 @@ class Anggota extends Model
     public function keanggotaans()
     {
         return $this->hasMany(Keanggotaan::class, 'id_anggota', 'id_anggota');
+    }
+
+    public function absensis()
+    {
+        return $this->hasMany(Absensi::class, 'id_anggota', 'id_anggota');
     }
 
     public function poins()
