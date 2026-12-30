@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
@@ -51,6 +52,11 @@ class User extends Authenticatable implements FilamentUser
     public function userRoles(): HasMany
     {
         return $this->hasMany(UserRole::class, 'id_user');
+    }
+
+    public function anggota(): HasOne
+    {
+        return $this->hasOne(Anggota::class, 'id_user');
     }
 
     public function roles(): BelongsToMany

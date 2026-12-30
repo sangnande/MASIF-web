@@ -24,6 +24,8 @@ class RoleDashboard extends Dashboard
 
     protected static ?string $navigationLabel = 'Dasbor';
 
+    protected string $view = 'filament.pages.role-dashboard';
+
     public static function canAccess(): bool
     {
         return auth()->user() !== null;
@@ -74,5 +76,25 @@ class RoleDashboard extends Dashboard
         }
 
         return [AccountWidget::class];
+    }
+
+    public function getRoleBadges(): array
+    {
+        $user = auth()->user();
+
+        if ($user === null) {
+            return [];
+        }
+
+        return $user->activeRoles()
+            ->pluck('nama_role')
+            ->all();
+    }
+
+    protected function getViewData(): array
+    {
+        return [
+            'roleBadges' => $this->getRoleBadges(),
+        ];
     }
 }

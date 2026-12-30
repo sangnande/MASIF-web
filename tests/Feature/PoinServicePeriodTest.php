@@ -12,6 +12,8 @@ use App\Models\Periode;
 use App\Models\Poin;
 use App\Models\SesiAbsensi;
 use App\Models\User;
+use App\Models\Role;
+use App\Models\UserRole;
 use App\Services\PoinService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use ReflectionMethod;
@@ -22,31 +24,40 @@ class PoinServicePeriodTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_peserta_uses_session_period_not_active_period(): void
+    public function test_peserta_uses_registered_anggota_accounts(): void
     {
         $periodeSesi = $this->periode('2026/2027', 'nonaktif');
-        $periodeAktif = $this->periode('2027/2028', 'aktif');
-        $divisi = Divisi::query()->create([
-            'id_periode' => $periodeSesi->id_periode,
-            'nama_divisi' => 'Divisi Sesi',
-        ]);
-        $jabatan = Jabatan::query()->create([
-            'id_periode' => $periodeSesi->id_periode,
-            'nama_jabatan' => 'Anggota',
-        ]);
-        $divisiAktif = Divisi::query()->create([
-            'id_periode' => $periodeAktif->id_periode,
-            'nama_divisi' => 'Divisi Aktif',
-        ]);
-        $jabatanAktif = Jabatan::query()->create([
-            'id_periode' => $periodeAktif->id_periode,
-            'nama_jabatan' => 'Anggota Aktif',
-        ]);
+        $anggotaRole = Role::query()->firstOrCreate(
+            ['nama_role' => 'Anggota'],
+            ['jenis_role' => 'dasar']
+        );
+        $pembinaRole = Role::query()->firstOrCreate(
+            ['nama_role' => 'Pembina'],
+            ['jenis_role' => 'dasar']
+        );
 
-        $anggotaSesi = $this->anggota('Sesi Member', 'SES-001');
-        $anggotaAktif = $this->anggota('Active Member', 'ACT-001');
-        $this->keanggotaan($anggotaSesi, $periodeSesi, $divisi, $jabatan);
-        $this->keanggotaan($anggotaAktif, $periodeAktif, $divisiAktif, $jabatanAktif);
+        $anggotaUser = User::factory()->create([
+            'name' => 'Registered Anggota',
+            'status_akun' => 'aktif',
+        ]);
+        UserRole::query()->create([
+            'id_user' => $anggotaUser->id,
+            'id_role' => $anggotaRole->id_role,
+            'tanggal_mulai' => today(),
+            'status' => 'aktif',
+        ]);
+        $anggotaSesi = $this->anggota('Registered Anggota', 'SES-001', $anggotaUser);
+
+        $pembinaUser = User::factory()->create([
+            'name' => 'Pembina',
+            'status_akun' => 'aktif',
+        ]);
+        UserRole::query()->create([
+            'id_user' => $pembinaUser->id,
+            'id_role' => $pembinaRole->id_role,
+            'tanggal_mulai' => today(),
+            'status' => 'aktif',
+        ]);
 
         $sesi = SesiAbsensi::query()->create([
             'id_periode' => $periodeSesi->id_periode,
@@ -61,10 +72,7 @@ class PoinServicePeriodTest extends TestCase
         $method->setAccessible(true);
         $peserta = $method->invoke(null, $sesi);
 
-        $this->assertSame(
-            [$anggotaSesi->id_anggota],
-            $peserta->pluck('id_anggota')->all(),
-        );
+        $this->assertSame([$anggotaSesi->id_anggota], $peserta->pluck('id_anggota')->all());
     }
 
     public function test_finalisasi_gives_points_only_to_present_members(): void
@@ -171,10 +179,26 @@ class PoinServicePeriodTest extends TestCase
         ]);
     }
 
-    private function anggota(string $nama, string $nim): Anggota
+    private function anggota(string $nama, string $nim, ?User $user = null): Anggota
     {
+        $user ??= User::factory()->create();
+        $anggotaRole = Role::query()->firstOrCreate(
+            ['nama_role' => 'Anggota'],
+            ['jenis_role' => 'dasar']
+        );
+        UserRole::query()->firstOrCreate(
+            [
+                'id_user' => $user->id,
+                'id_role' => $anggotaRole->id_role,
+            ],
+            [
+                'tanggal_mulai' => today(),
+                'status' => 'aktif',
+            ]
+        );
+
         return Anggota::query()->create([
-            'id_user' => User::factory()->create()->id,
+            'id_user' => $user->id,
             'nama' => $nama,
             'nim' => $nim,
             'status_anggota' => 'aktif',

@@ -153,6 +153,11 @@ class RoleBasedAccessControlTest extends TestCase
             ProgramKerjaTerdekat::class,
             app(RoleDashboard::class)->getWidgets(),
         );
+
+        $this->assertSame(
+            ['Anggota', 'Admin Sekretaris'],
+            app(RoleDashboard::class)->getRoleBadges(),
+        );
     }
 
     public function test_unverified_or_inactive_account_cannot_access_panel(): void

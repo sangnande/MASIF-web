@@ -14,7 +14,10 @@ use Illuminate\Validation\ValidationException;
 
 class RoleAssignmentService
 {
-    public function __construct(private readonly AuditLogWriter $auditLog) {}
+    public function __construct(
+        private readonly AuditLogWriter $auditLog,
+        private readonly AnggotaAccountService $anggotaAccountService,
+    ) {}
 
     public function assign(User $user, Role $role, ?int $periodId = null, ?string $startDate = null): UserRole
     {
@@ -50,6 +53,10 @@ class RoleAssignmentService
             }
 
             if ($activeInCategory->contains(fn (UserRole $assignment) => (int) $assignment->id_role === (int) $role->getKey())) {
+                if ($role->nama_role === 'Anggota') {
+                    $this->anggotaAccountService->ensureForUser($user);
+                }
+
                 return $activeInCategory->first(fn (UserRole $assignment) => (int) $assignment->id_role === (int) $role->getKey());
             }
 
@@ -69,6 +76,9 @@ class RoleAssignmentService
 
             $user->clearPermissionsCache();
             $cacheOwner->clearPermissionsCache();
+            if ($role->nama_role === 'Anggota') {
+                $this->anggotaAccountService->ensureForUser($user);
+            }
             DB::afterCommit(fn () => $this->auditLog->record('role.assigned', [
                 'actor_user_id' => auth()->id(),
                 'target_user_id' => $user->getKey(),
@@ -116,6 +126,9 @@ class RoleAssignmentService
 
             $user->clearPermissionsCache();
             $cacheOwner->clearPermissionsCache();
+            if ($role->nama_role === 'Anggota') {
+                $this->anggotaAccountService->ensureForUser($user);
+            }
             DB::afterCommit(fn () => $this->auditLog->record('role.changed', [
                 'actor_user_id' => auth()->id(),
                 'target_user_id' => $user->getKey(),

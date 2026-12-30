@@ -455,3 +455,294 @@
 .fi-main-ctn .fi-header-subheading {
     color: #fff !important;
 }
+
+.fi-main-ctn .fi-wi-stats-overview .fi-section-header-heading {
+    color: #ffffff !important;
+}
+
+.fi-main-ctn .fi-wi-stats-overview .fi-section-header-description {
+    color: #c6d4ea !important;
+}
+
+.masif-role-badge-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    border: 1px solid rgba(3, 145, 221, .22);
+    border-radius: 16px;
+    background: #ffffff !important;
+    box-shadow: 0 10px 30px rgba(8, 17, 42, .10);
+}
+
+.masif-role-badge-panel h2 {
+    margin: 3px 0 5px;
+    color: #102f5e !important;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.masif-role-badge-panel p {
+    margin: 0;
+    color: #64748b !important;
+}
+
+.masif-role-badge-eyebrow {
+    color: #0878e8 !important;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.masif-role-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.masif-role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border: 1px solid #add8ff;
+    border-radius: 9999px;
+    background: #eaf5ff;
+    color: #064da1 !important;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.masif-role-badge-empty {
+    border-color: #e2e8f0;
+    background: #f8fafc;
+    color: #64748b !important;
+}
+
+@media (max-width: 768px) {
+    .masif-role-badge-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .masif-role-badges {
+        justify-content: flex-start;
+    }
+}
+
+/* REKAP ABSENSI SAYA */
+.masif-attendance-page {
+    display: grid;
+    gap: 24px;
+    color: #102f5e;
+}
+
+.masif-attendance-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+    border: 1px solid rgba(3, 145, 221, .18);
+    border-radius: 18px;
+    background: #ffffff !important;
+    box-shadow: 0 10px 30px rgba(8, 17, 42, .10);
+}
+
+.masif-attendance-intro h2 {
+    margin: 4px 0 6px;
+    color: #102f5e !important;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.masif-attendance-intro p,
+.masif-attendance-intro small {
+    color: #64748b !important;
+}
+
+.masif-attendance-eyebrow {
+    color: #0878e8 !important;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.masif-attendance-profile {
+    display: grid;
+    min-width: 220px;
+    gap: 2px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: #eef9ff;
+}
+
+.masif-attendance-profile span,
+.masif-attendance-profile small {
+    color: #64748b !important;
+}
+
+.masif-attendance-profile strong {
+    color: #102f5e !important;
+}
+
+.masif-attendance-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.masif-attendance-card {
+    display: grid;
+    gap: 6px;
+    padding: 20px;
+    border: 1px solid rgba(3, 145, 221, .18);
+    border-radius: 16px;
+    background: #ffffff !important;
+    box-shadow: 0 10px 30px rgba(8, 17, 42, .10);
+}
+
+.masif-attendance-card * {
+    color: #102f5e !important;
+}
+
+.masif-attendance-card .masif-attendance-label {
+    color: #64748b !important;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.masif-attendance-card .masif-attendance-value {
+    color: #102f5e !important;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.masif-attendance-card small {
+    color: #64748b !important;
+}
+
+.masif-attendance-card-hadir {
+    border-top: 4px solid #16a34a;
+}
+
+.masif-attendance-card-tidak-hadir {
+    border-top: 4px solid #dc2626;
+}
+
+.masif-attendance-card-sesi {
+    border-top: 4px solid #0391dd;
+}
+
+.masif-attendance-table-card {
+    overflow: hidden;
+    border: 1px solid rgba(3, 145, 221, .18);
+    border-radius: 18px;
+    background: #ffffff !important;
+    box-shadow: 0 10px 30px rgba(8, 17, 42, .10);
+}
+
+.masif-attendance-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.masif-attendance-table-header h3 {
+    margin: 0 0 4px;
+    color: #102f5e !important;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.masif-attendance-table-header p {
+    margin: 0;
+    color: #64748b !important;
+}
+
+.masif-attendance-count {
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: #eaf5ff;
+    color: #0878e8 !important;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.masif-attendance-table-wrap {
+    overflow-x: auto;
+}
+
+.masif-attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff !important;
+    color: #102f5e !important;
+}
+
+.masif-attendance-table th {
+    padding: 14px 20px;
+    background: #eef9ff !important;
+    color: #102f5e !important;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.masif-attendance-table td {
+    padding: 16px 20px;
+    border-top: 1px solid #e2e8f0;
+    color: #102f5e !important;
+}
+
+.masif-attendance-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+.masif-attendance-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.masif-attendance-status-hadir {
+    background: #dcfce7;
+    color: #166534 !important;
+}
+
+.masif-attendance-status-tidak-hadir {
+    background: #fee2e2;
+    color: #991b1b !important;
+}
+
+.masif-attendance-empty {
+    padding: 32px 20px !important;
+    color: #64748b !important;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .masif-attendance-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .masif-attendance-profile {
+        width: 100%;
+    }
+
+    .masif-attendance-summary {
+        grid-template-columns: 1fr;
+    }
+}

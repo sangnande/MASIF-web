@@ -4,13 +4,17 @@ namespace App\Services;
 
 use App\Contracts\AuditLogWriter;
 use App\Models\{Absensi, Anggota, AturanPoin, Periode, Poin, SesiAbsensi};
+use App\Services\AnggotaAccountService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class PoinService
 {
-    public function __construct(private readonly AuditLogWriter $auditLog) {}
+    public function __construct(
+        private readonly AuditLogWriter $auditLog,
+        private readonly AnggotaAccountService $anggotaAccountService,
+    ) {}
 
     public function finalisasi(SesiAbsensi $sesi, array $idHadir, int $idUser): void
     {
@@ -27,9 +31,7 @@ class PoinService
             $periode = Periode::query()->findOrFail($sesi->id_periode);
             $aturan = $this->aturanKehadiran($sesi);
 
-            $peserta = Anggota::where('status_anggota', 'aktif')
-                ->whereHas('keanggotaans', fn ($q) => $q->where('id_periode', $periode->id_periode)->where('status', 'aktif'))
-                ->get();
+            $peserta = $this->anggotaAccountService->registeredAnggota();
 
             foreach ($peserta as $anggota) {
                 $hadir = in_array($anggota->id_anggota, $idHadir);

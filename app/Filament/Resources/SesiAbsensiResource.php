@@ -10,6 +10,7 @@ use App\Models\Periode;
 use App\Models\ProgramKerja;
 use App\Models\SesiAbsensi;
 use App\Services\PoinService;
+use App\Services\AnggotaAccountService;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\CheckboxList;
@@ -100,21 +101,18 @@ class SesiAbsensiResource extends Resource
     /** Draf: anggota aktif pada periode sesi. Final: yang sudah tercatat. */
     private static function peserta(SesiAbsensi $sesi): Collection
     {
-        $query = Anggota::query()->orderBy('nama');
-
         if ($sesi->status === 'final') {
-            return $query->whereIn('id_anggota', $sesi->absensis()->pluck('id_anggota'))->get();
+            return Anggota::query()
+                ->whereIn('id_anggota', $sesi->absensis()->pluck('id_anggota'))
+                ->orderBy('nama')
+                ->get();
         }
 
         if ($sesi->id_periode === null) {
             return collect();
         }
 
-        return $query->where('status_anggota', 'aktif')
-            ->whereHas('keanggotaans', fn ($q) =>
-                $q->where('id_periode', $sesi->id_periode)
-                    ->where('status', 'aktif'))
-            ->get();
+        return app(AnggotaAccountService::class)->registeredAnggota();
     }
 
     private static function simpanKehadiran(SesiAbsensi $sesi, array $hadir): void
